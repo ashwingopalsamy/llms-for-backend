@@ -1,0 +1,111 @@
+<figure class="rv" id="valfig">
+<svg id="val-h" class="fig" viewBox="0 0 600 64" role="img" aria-label="Arguments for apply_payment, checked by the runtime before anything is written"><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">Edit the arguments, watch the runtime check them</text><text x="24" y="50" font-size="12" fill="var(--mut)">apply_payment · required: invoice_id, amount_minor · ledger holds INV-104 with 125000 open</text></svg>
+<div class="ctl"><div class="chips" role="group" aria-label="Example arguments" id="val-pre"></div></div>
+<div class="val-box"><label class="val-l" for="val-in">Arguments the model wrote</label><textarea id="val-in" spellcheck="false" autocomplete="off" autocapitalize="off" rows="2"></textarea></div>
+<svg id="val-s" class="fig" viewBox="0 0 600 322" role="img" aria-label="The eight checks, in order"></svg>
+<div class="val-res" id="val-res" aria-live="polite"><div class="val-rh"><span class="val-badge" id="val-badge"></span><span class="val-rl" id="val-rl"></span></div><code id="val-out"></code></div>
+<div class="btns"><button class="btn pri" id="val-run">Run the checks</button><span class="val-hint">Runs as you type</span></div>
+<figcaption>Pick an example or edit the JSON. The first failing check stops the call, and its exact error text goes back to the model, which uses it to correct itself.</figcaption></figure>
+<style>
+#valfig .val-box{margin:10px var(--gx,24px) 0;display:flex;flex-direction:column;gap:6px}
+#valfig .val-l{font-size:13px;color:var(--mut)}
+#valfig textarea{font:400 13px/1.6 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);background:var(--wash);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;resize:vertical;min-height:3.6em;width:100%;transition:border-color .15s}
+#valfig textarea:hover{border-color:var(--line)}#valfig textarea:focus-visible{outline:1.5px solid var(--sky);outline-offset:2px;border-radius:12px}
+#valfig .chips{flex-wrap:wrap;border:0;padding:0;gap:6px}#valfig .chip{border:1px solid var(--rule);padding:5px 12px}#valfig .chip.on{border-color:var(--ink)}
+#valfig .val-st .ic{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:fill .3s var(--ease),stroke .3s var(--ease)}
+#valfig .val-st .gl{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+#valfig .val-st .gl.ok{stroke:var(--green)}#valfig .val-st .gl.no{stroke:var(--alt)}
+#valfig .val-st .tt{transition:opacity .3s}#valfig .val-st .tg{opacity:0;transition:opacity .25s}
+#valfig .val-st .row{fill:none;stroke:var(--sky);stroke-width:1.5;opacity:0;transition:opacity .2s}
+#valfig .val-st.run .ic{stroke:var(--sky);fill:var(--skyw)}#valfig .val-st.run .row{opacity:1}
+#valfig .val-st.ok .ic{stroke:var(--green);fill:var(--greenw)}#valfig .val-st.ok .gl.ok{opacity:1}#valfig .val-st.ok .tg{opacity:1;fill:var(--green)}
+#valfig .val-st.no .ic{stroke:var(--alt);fill:var(--altw)}#valfig .val-st.no .gl.no{opacity:1}#valfig .val-st.no .tg{opacity:1;fill:var(--alt)}
+#valfig .val-st.skip .tt,#valfig .val-st.skip .dt{opacity:.4}#valfig .val-st.skip .tg{opacity:1;fill:var(--faint)}
+#valfig .val-st.pop .ic{animation:valpop .45s var(--spring)}@keyframes valpop{0%{transform:scale(.7)}100%{transform:none}}
+#valfig .val-st .ic{transform-box:fill-box;transform-origin:center}
+#valfig .val-res{margin:6px var(--gx,24px) 0;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--wash);display:flex;flex-direction:column;gap:8px;transition:border-color .3s}
+#valfig .val-res.ok{border-color:var(--green)}#valfig .val-res.no{border-color:var(--alt)}
+#valfig .val-rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+#valfig .val-badge{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--rule);color:var(--ink);transition:background-color .3s}
+#valfig .val-res.ok .val-badge{background:var(--greenw);color:var(--green)}#valfig .val-res.no .val-badge{background:var(--altw);color:var(--alt)}
+#valfig .val-rl{color:var(--mut)}
+#valfig #val-out{display:block;background:none;padding:0;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--ink)}
+#valfig .val-res.pend #val-out{color:var(--mut)}
+#valfig .btns{margin-top:12px}#valfig .val-hint{font-size:12px;color:var(--mut);margin-left:auto}
+</style>
+<script>(()=>{
+(function(){const fig=$('#valfig');if(!fig)return;const NS='http://www.w3.org/2000/svg',E=id=>document.getElementById(id);
+const OPEN=125000,INVS={'INV-104':OPEN};
+const PRE=[['Valid call','{"invoice_id":"INV-104","amount_minor":125000}'],
+ ['Unknown field','{"invoice_id":"INV-104","amount_minor":100,"force":true}'],
+ ['Wrong type','{"invoice_id":"INV-104","amount_minor":"125000"}'],
+ ['Decimal','{"invoice_id":"INV-104","amount_minor":1250.00}'],
+ ['Missing field','{"invoice_id":"INV-104"}'],
+ ['Negative','{"invoice_id":"INV-104","amount_minor":-5000}'],
+ ['Too large','{"invoice_id":"INV-104","amount_minor":200000}'],
+ ['Unknown invoice','{"invoice_id":"INV-999","amount_minor":100}']];
+// the stages mirror execute() in code/toolcall/loop.go and the apply_payment Run func in toolcall_test.go
+const ST=[['Parse as a JSON object','json.Unmarshal(c.Input, &args)'],['Required arguments present','for _, r := range t.Required'],['Strict decode','dec.Decode(&a) with DisallowUnknownFields'],['Nothing after the object','dec.Token() must be io.EOF'],['Invoice exists','l.open[a.InvoiceID]'],['Amount is positive','a.AmountMinor <= 0'],['Amount fits the balance','a.AmountMinor > open'],['Execute the write','l.open[a.InvoiceID] -= a.AmountMinor']];
+const REQ=['invoice_id','amount_minor'];
+// a strict JSON reader that keeps number text, as Go's decoder sees it
+function parse(s){let i=0;const ws=()=>{while(i<s.length&&' \t\n\r'.includes(s[i]))i++},NUM=/-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/y;
+ function str(){const st=i;i++;while(i<s.length&&s[i]!=='"'){if(s.charCodeAt(i)<32)throw 0;if(s[i]==='\\')i++;i++}if(i>=s.length)throw 0;i++;return JSON.parse(s.slice(st,i))}
+ function val(){ws();const c=s[i];
+  if(c==='{'){i++;const e=[];ws();if(s[i]==='}'){i++;return{t:'object',e}}for(;;){ws();if(s[i]!=='"')throw 0;const k=str();ws();if(s[i++]!==':')throw 0;e.push([k,val()]);ws();if(s[i]===','){i++;continue}if(s[i]==='}'){i++;return{t:'object',e}}throw 0}}
+  if(c==='['){i++;ws();if(s[i]===']'){i++;return{t:'array'}}for(;;){val();ws();if(s[i]===','){i++;continue}if(s[i]===']'){i++;return{t:'array'}}throw 0}}
+  if(c==='"')return{t:'string',v:str()};
+  for(const [w,t] of [['true','bool'],['false','bool'],['null','null']])if(s.startsWith(w,i)){i+=w.length;return{t}}
+  NUM.lastIndex=i;const m=NUM.exec(s);if(!m)throw 0;i+=m[0].length;return{t:'number',raw:m[0]}}
+ const v=val();ws();if(i!==s.length)throw 0;return v}
+const q=x=>JSON.stringify(x),fmt=n=>String(n);
+function evaluate(text){
+ const out=ST.map(()=>({ok:null,d:''}));let node=null;
+ const stop=(i,d,msg)=>{out[i]={ok:false,d};return{out,stop:i,err:msg}};
+ try{node=parse(text)}catch(e){node=null}
+ if(!node||(node.t!=='object'&&node.t!=='null'))return stop(0,'not a JSON object','input is not a JSON object');
+ out[0]={ok:true,d:node.t==='null'?'valid JSON (null reads as an empty map)':'valid JSON, an object'};
+ const ents=node.t==='object'?node.e:[];
+ for(const r of REQ)if(!ents.some(([k])=>k===r))return stop(1,r+' is missing','missing required argument '+q(r));
+ out[1]={ok:true,d:'invoice_id and amount_minor are both there'};
+ let inv='',amt=0n;
+ for(const [k,v] of ents){const f=REQ.find(r=>r.toLowerCase()===k.toLowerCase());
+  if(!f)return stop(2,'unknown field '+q(k),'bad arguments: json: unknown field '+q(k));
+  if(v.t==='null')continue;
+  if(f==='invoice_id'){if(v.t!=='string')return stop(2,'invoice_id: '+v.t+', wanted string','bad arguments: json: cannot unmarshal '+v.t+' into Go struct field .invoice_id of type string');inv=v.v}
+  else{if(v.t==='number'&&/^-?\d+$/.test(v.raw)){const n=BigInt(v.raw);if(n>=-(2n**63n)&&n<2n**63n){amt=n;continue}}
+   const w=v.t==='number'?'number '+v.raw:v.t;return stop(2,'amount_minor: '+(v.t==='number'?'number '+v.raw:v.t)+', wanted int64','bad arguments: json: cannot unmarshal '+w+' into Go struct field .amount_minor of type int64')}}
+ out[2]={ok:true,d:'no unknown fields, every type fits'};
+ out[3]={ok:true,d:'unreachable for a second object: step 1 already refused it'};
+ if(!(inv in INVS))return stop(4,'no invoice '+q(inv),'unknown invoice '+q(inv));
+ out[4]={ok:true,d:inv+' is on the ledger'};
+ if(amt<=0n)return stop(5,amt+' is not above 0','amount_minor must be positive');
+ out[5]={ok:true,d:amt+' is above 0'};
+ if(amt>BigInt(OPEN))return stop(6,amt+' is above the open '+OPEN,'amount exceeds open balance');
+ out[6]={ok:true,d:amt+' is within the open '+OPEN};
+ const left=BigInt(OPEN)-amt;out[7]={ok:true,d:'open balance '+OPEN+' becomes '+left};
+ return{out,stop:-1,ok:'{"ok":true,"open_minor":'+left+'}'}}
+// stage rows
+const svg=E('val-s'),rows=ST.map((s,i)=>{const y=12+i*38,g=document.createElementNS(NS,'g');g.setAttribute('class','val-st');
+ g.innerHTML=`<title>${s[1]}</title><rect class="row" x="12" y="${y-4}" width="576" height="36" rx="12"/><circle class="ic" cx="42" cy="${y+14}" r="10"/><path class="gl ok" d="M37.5 ${y+14.2}l3.2 3.2 5.6-6.4"/><path class="gl no" d="M38.5 ${y+10.5}l7 7M45.5 ${y+10.5}l-7 7"/><text class="tt" x="66" y="${y+11}" font-size="14" fill="var(--ink)">${i+1}. ${s[0]}</text><text class="dt" x="66" y="${y+27}" font-size="12" fill="var(--mut)"></text><text class="tg" x="576" y="${y+18}" font-size="12" text-anchor="end"></text>`;
+ svg.appendChild(g);return g});
+const pre=E('val-pre'),ta=E('val-in'),res=E('val-res'),badge=E('val-badge'),rl=E('val-rl'),outc=E('val-out');let timers=[],seq=0;
+PRE.forEach((p,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=p[0];b.type='button';b.onclick=()=>{ta.value=p[1];run(true)};pre.appendChild(b)});
+function mark(){$$('#val-pre .chip').forEach((c,i)=>c.classList.toggle('on',PRE[i][1]===ta.value))}
+const set=(g,cls,d,tag)=>{g.classList.remove('run','ok','no','skip');if(cls)g.classList.add(cls);if(d!=null)g.querySelector('.dt').textContent=d;g.querySelector('.tg').textContent=tag||''};
+function final(r){rows.forEach((g,i)=>{const o=r.out[i];if(o.ok===true)set(g,'ok',o.d,'pass');else if(o.ok===false)set(g,'no',o.d,'fails');else set(g,'skip','Not reached','skipped')});show(r)}
+function show(r){const ok=r.stop<0;res.className='val-res '+(ok?'ok':'no');badge.textContent=ok?'Executes':'Refused';rl.textContent=ok?'The write runs. The model gets:':'Nothing is written. The model gets IsError: true and:';outc.textContent=ok?r.ok:r.err}
+function run(anim){mark();timers.forEach(clearTimeout);timers=[];const r=evaluate(ta.value),my=++seq;
+ if(!anim||RM){final(r);return}
+ rows.forEach(g=>set(g,'', 'Waiting','')); res.className='val-res pend';badge.textContent='Running';rl.textContent='';outc.textContent='…';
+ const last=r.stop<0?ST.length-1:r.stop;
+ for(let i=0;i<ST.length;i++){const g=rows[i],o=r.out[i];
+  if(i<=last){timers.push(setTimeout(()=>{if(my!==seq)return;set(g,'run',null,'')},i*230));
+   timers.push(setTimeout(()=>{if(my!==seq)return;set(g,o.ok?'ok':'no',o.d,o.ok?'pass':'fails');g.classList.add('pop')},i*230+170))}
+  else timers.push(setTimeout(()=>{if(my!==seq)return;set(g,'skip','Not reached','skipped')},last*230+260+(i-last)*40))}
+ timers.push(setTimeout(()=>{if(my===seq)show(r)},last*230+300))}
+let deb;ta.addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>run(true),350)});
+E('val-run').onclick=()=>run(true);
+ta.value=PRE[0][1];run(false);
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();run(true)},{threshold:.4}).observe(svg);
+})();
+})();</script>

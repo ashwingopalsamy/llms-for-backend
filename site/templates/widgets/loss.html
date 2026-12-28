@@ -1,0 +1,39 @@
+<figure class="rv" id="lossfig">
+<svg id="loss-svg" class="fig" viewBox="0 0 600 310" role="img" aria-label="Loss equals minus the natural log of the probability given to the right character"><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">Loss is −ln of the probability you gave the right answer</text><text x="24" y="50" font-size="12" fill="var(--mut)">Slide p. Confident and right costs little; confident and wrong costs a lot.</text>
+<g id="loss-grid"></g><path id="loss-curve" d="" fill="none" stroke="var(--sky)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<g id="loss-refs"></g>
+<g id="loss-pt"><line id="loss-lx" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/><line id="loss-ly" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/><circle id="loss-dot" r="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/></g>
+<text id="loss-r1" x="576" y="84" text-anchor="end" font-size="15" font-weight="560" fill="var(--ink)"></text><text id="loss-r2" x="576" y="102" text-anchor="end" font-size="12" fill="var(--mut)"></text></svg>
+<div class="ctl"><span class="lbl">p</span><input id="loss-p" type="range" min="0.005" max="1" step="0.001" value="0.2" aria-label="Probability given to the correct next character"><output id="loss-o" for="loss-p">20.0%</output></div>
+<figcaption id="loss-cap">Drag p, or click a marked point to jump to it. Cutting loss from 2.48 to 1.59 means the right character went from 8% to 20%.</figcaption></figure>
+<style>#loss-svg .lr{cursor:pointer;outline:none}#loss-svg .lr circle{transition:transform .25s var(--spring);transform-box:fill-box;transform-origin:center}#loss-svg .lr:hover circle,#loss-svg .lr:focus-visible circle{transform:scale(1.35)}#loss-svg .lr:focus-visible text{text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:3px}#loss-curve{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--ease)}</style>
+<script>(()=>{const R=__DATA(figures/data/tiny-gpt-shakespeare.csv)__;
+(function(){const svg=$('#loss-svg');if(!svg)return;const NS='http://www.w3.org/2000/svg';
+const GPT=R[R.length-1].val_loss,BI=2.482,UN=Math.log(65);
+const X0=64,X1=576,Y0=250,Y1=70,YM=5.5,PMIN=.005;
+const X=p=>X0+p*(X1-X0),Y=l=>Y0-l/YM*(Y0-Y1),el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+let g='';for(let l=0;l<=5;l++)g+=`<line x1="${X0}" x2="${X1}" y1="${Y(l)}" y2="${Y(l)}" stroke="var(--rule)"/><text x="${X0-10}" y="${Y(l)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${l}</text>`;
+[0,.25,.5,.75,1].forEach(p=>g+=`<text x="${X(p)}" y="272" text-anchor="${p===0?'start':p===1?'end':'middle'}" font-size="12" fill="var(--mut)">${p*100}%</text>`);
+g+=`<text x="${X0}" y="298" font-size="12" fill="var(--mut)">p, the probability given to the correct next character</text>`;
+$('#loss-grid').innerHTML=g;
+let d='';for(let i=0;i<=200;i++){const p=PMIN+(1-PMIN)*i/200;d+=(i?'L':'M')+X(p).toFixed(1)+' '+Y(-Math.log(p)).toFixed(1)}$('#loss-curve').setAttribute('d',d);
+const pc=p=>(p*100).toFixed(1)+'%';
+const refs=[['Uniform guess',1/65,UN,'1/65 = 1.5%'],['Bigram baseline',Math.exp(-BI),BI,null],['go-tiny-gpt, held-out',Math.exp(-GPT),GPT,null]];
+const rg=$('#loss-refs'),P=$('#loss-p');
+refs.forEach(([n,p,l,ps])=>{const x=X(p),y=Y(l),a=el('g',{class:'lr',tabindex:0,role:'button','aria-label':`${n}: p ${pc(p)}, loss ${l.toFixed(2)}. Move the slider here.`});
+ a.innerHTML=`<line x1="${x}" x2="${x}" y1="${Y0}" y2="${y}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="var(--alt)"/><rect x="${x+8}" y="${y-30}" width="230" height="32" fill="transparent"/><text x="${x+12}" y="${y-18}" font-size="12" fill="var(--ink)" font-weight="500">${n}</text><text x="${x+12}" y="${y-4}" font-size="12" fill="var(--mut)">p = ${ps||pc(p)} · loss ${l.toFixed(2)}</text>`;
+ a.addEventListener('click',()=>go(p));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(p)}});rg.appendChild(a)});
+let tw=0;function go(p){cancelAnimationFrame(tw);const a=+P.value,t0=performance.now();if(RM){set(p);return}
+ const f=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);set(a+(p-a)*e);if(k<1)tw=requestAnimationFrame(f)};tw=requestAnimationFrame(f)}
+function set(p){p=Math.min(1,Math.max(PMIN,p));P.value=p;paint(+P.value)}
+function paint(p){const l=-Math.log(p),x=X(p),y=Y(l);$('#loss-dot').setAttribute('cx',x);$('#loss-dot').setAttribute('cy',y);
+ const lx=$('#loss-lx'),ly=$('#loss-ly');lx.setAttribute('x1',x);lx.setAttribute('x2',x);lx.setAttribute('y1',Y0);lx.setAttribute('y2',y);ly.setAttribute('x1',X0);ly.setAttribute('x2',x);ly.setAttribute('y1',y);ly.setAttribute('y2',y);
+ $('#loss-r1').textContent='loss = '+l.toFixed(2);$('#loss-r2').textContent='−ln('+p.toFixed(3)+')';$('#loss-o').textContent=pc(p);
+ P.style.setProperty('--p',((p-PMIN)/(1-PMIN)*100)+'%')}
+P.addEventListener('input',()=>{cancelAnimationFrame(tw);paint(+P.value)});
+paint(.2);
+if(!RM){const c=$('#loss-curve'),pt=$('#loss-pt'),rs=$$('#loss-refs .lr');c.style.transition='none';c.style.strokeDashoffset=1;pt.style.opacity=0;rs.forEach(e=>e.style.opacity=0);
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();c.style.transition='';c.style.strokeDashoffset=0;
+  setTimeout(()=>{pt.style.transition='opacity .4s';pt.style.opacity=1;rs.forEach((e,i)=>setTimeout(()=>{e.style.transition='opacity .4s';e.style.opacity=1},i*120))},700)},{threshold:.5}).observe(svg)}
+})();
+})();</script>

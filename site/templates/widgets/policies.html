@@ -1,0 +1,72 @@
+<figure class="rv" id="polfig"><div class="tip" id="pol-tip"></div>
+<svg id="pol-c" class="fig" viewBox="0 0 600 262" role="img" aria-label="Probability that one payment is applied twice, for three key policies"><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">How often one payment lands twice</text><text x="24" y="50" font-size="12" fill="var(--mut)">Exact probability from the series’ Exact function · the model re-calls at most twice after errors</text><g id="pol-g"></g></svg>
+<div id="pol-ctl"></div>
+<div class="btns"><button class="btn" id="pol-reset">Reset to the post’s numbers</button></div>
+<figcaption>Move a slider and watch the bars. A key made per call only protects a call’s own retries; a key made from the payment stays at zero.</figcaption></figure>
+<style>
+#polfig .pol-r label{white-space:nowrap}#polfig .pol-r{display:grid;grid-template-columns:10.5em minmax(60px,1fr) 3.2em;gap:12px;align-items:center;margin:2px var(--gx,24px) 0;font-size:13px;color:var(--mut)}
+#polfig .pol-r output{padding-left:8px;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+#polfig .pol-b{outline:none;cursor:default}#polfig .pol-b rect.f{transition:width .5s var(--spring)}
+#polfig .pol-b text.v{transition:transform .5s var(--spring)}
+#polfig .pol-b:focus-visible rect.t{stroke:var(--sky);stroke-width:1.5}
+#polfig svg.hov .pol-b:not(.h){opacity:.45}#polfig .pol-b{transition:opacity .15s}
+#polfig .btns{margin-top:12px}
+@media(max-width:600px){#polfig .pol-r{grid-template-columns:11.5em minmax(40px,1fr) 3em;max-width:calc(100vw - 64px);position:sticky;left:0}}
+</style>
+<script>(()=>{
+(function(){const fig=$('#polfig');if(!fig)return;const NS='http://www.w3.org/2000/svg',E=id=>document.getElementById(id);
+// A direct port of Exact in code/idempotency/policy.go: every path a payment can take, merged by state.
+const NOKEY=0,PERCALL=1,INTENT=2;
+function exact(f,a,p){const memo=new Map(),Z=()=>({c:0,d:0,s:0,l:0});
+ const add=(s,t,w)=>({c:s.c+w*t.c,d:s.d+w*t.d,s:s.s+w*t.s,l:s.l+w*t.l});
+ const end=(commits,ok)=>({c:commits,d:commits>=2?1:0,s:!ok&&commits>=1?1:0,l:!ok&&commits===0?1:0});
+ const newCall=(commits,stored,recalls,sawOK)=>{if(p===PERCALL)stored=false;return attempt({commits,stored,left:a.attempts,recalls,sawOK})};
+ const failed=st=>{st={...st};
+  if(st.left>1){st.left--;return attempt(st)}
+  if(st.sawOK)return end(st.commits,true);
+  if(st.recalls>0){let s=Z();s=add(s,newCall(st.commits,st.stored,st.recalls-1,false),a.recall);return add(s,end(st.commits,false),1-a.recall)}
+  return end(st.commits,false)};
+ function attempt(st){const k=st.commits+'|'+st.stored+'|'+st.left+'|'+st.recalls+'|'+st.sawOK;if(memo.has(k))return memo.get(k);
+  let s=Z();s=add(s,failed(st),f.reject);const after={...st};
+  if(p===NOKEY||!st.stored){after.commits++;after.stored=p!==NOKEY}
+  s=add(s,failed(after),(1-f.reject)*f.lost);const ok=(1-f.reject)*(1-f.lost);
+  if(st.sawOK||a.repeat===0)s=add(s,end(after.commits,true),ok);
+  else{s=add(s,newCall(after.commits,after.stored,0,true),ok*a.repeat);s=add(s,end(after.commits,true),ok*(1-a.repeat))}
+  memo.set(k,s);return s}
+ return newCall(0,false,a.recalls,false)}
+const solve=(v,p)=>exact({reject:v.reject,lost:v.lost},{attempts:v.attempts,recall:v.recall,recalls:2,repeat:v.repeat},p);
+// self-check against Example and Example_recallSweep in code/idempotency/idempotency_test.go (`go test -run Example`)
+(function(){const flaky={reject:.15,lost:.25},rows=[],A=(r,rep)=>({attempts:3,recall:r,recalls:2,repeat:rep||0});
+ const EX=[['no key',1.3008,.2424,.0227,.0017],['key per call',1.0209,.0221,.0227,.0017],['intent key',.9983,0,.0227,.0017]];
+ EX.forEach((e,p)=>{const s=exact(flaky,A(.5),p);[['entries',s.c,e[1]],['double',s.d,e[2]],['silent',s.s,e[3]],['lost',s.l,e[4]]].forEach(x=>rows.push([e[0]+' '+x[0],x[1].toFixed(4),x[2].toFixed(4)]))});
+ const SW=[[0,[.2348,0,0]],[.25,[.2386,.0110,0]],[.5,[.2424,.0221,0]],[.75,[.2462,.0333,0]],[1,[.25,.0444,0]]];
+ SW.forEach(([r,e])=>e.forEach((x,p)=>rows.push(['recall '+r+' p'+p,exact(flaky,A(r),p).d.toFixed(4),x.toFixed(4)])));
+ [.3170,.1172,0].forEach((x,p)=>rows.push(['0.50+repeat p'+p,exact(flaky,A(.5,.1),p).d.toFixed(4),x.toFixed(4)]));
+ let n=0;rows.forEach(r=>{console.assert(r[1]===r[2],'policies: '+r[0]+' got '+r[1]+' want '+r[2]);if(r[1]===r[2])n++});
+ fig.dataset.check=n+'/'+rows.length;console.info('policies self-check: '+n+' of '+rows.length+' values match the Go examples to 4 decimals')})();
+const DEF={recall:.5,repeat:0,attempts:3,reject:.15,lost:.25};
+const C=[['recall','Re-call after error',0,1,.05,v=>Math.round(v*100)+'%'],['repeat','Repeat after success',0,1,.05,v=>Math.round(v*100)+'%'],['attempts','Attempts per call',1,5,1,v=>String(v)],['reject','Rejected, not written',0,.6,.05,v=>Math.round(v*100)+'%'],['lost','Response lost',0,.6,.05,v=>Math.round(v*100)+'%']];
+const V={...DEF},ctl=E('pol-ctl'),outs={},ins={};
+C.forEach(([k,lab,mn,mx,st,f])=>{const r=document.createElement('div');r.className='pol-r';r.innerHTML=`<label for="pol-${k}">${lab}</label><input id="pol-${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${V[k]}"><output for="pol-${k}"></output>`;ctl.appendChild(r);ins[k]=r.querySelector('input');outs[k]=r.querySelector('output');ins[k].addEventListener('input',()=>{V[k]=+ins[k].value;draw()})});
+const POL=[['No key','var(--alt)'],['Key per call','var(--sky)'],['Key from the intent','var(--green)']],g=E('pol-g'),tip=E('pol-tip'),c=E('pol-c'),W=470,X0=24;
+const rowsEl=POL.map((p,i)=>{const y=82+i*52,el=document.createElementNS(NS,'g');el.setAttribute('class','pol-b');el.setAttribute('tabindex','0');el.setAttribute('role','img');
+ el.innerHTML=`<text x="${X0}" y="${y}" font-size="13" font-weight="500" fill="var(--ink)">${p[0]}</text><text class="n" x="576" y="${y}" font-size="12" fill="var(--mut)" text-anchor="end"></text><rect class="t" x="${X0}" y="${y+10}" width="${W}" height="22" rx="6" fill="var(--wash)"/><rect class="f" x="${X0}" y="${y+10}" height="22" rx="6" fill="${p[1]}" style="width:0"/><text class="v" x="${X0+8}" y="${y+26}" font-size="13" font-weight="500" fill="var(--ink)">0.00%</text>`;
+ g.appendChild(el);let S=null;el._set=s=>{S=s};
+ const show=()=>{c.classList.add('hov');el.classList.add('h');const r=el.querySelector('rect.t').getBoundingClientRect(),fr=fig.getBoundingClientRect();tip.textContent=`${p[0]}: entries ${S.c.toFixed(4)} · twice ${S.d.toFixed(4)} · error, money moved ${S.s.toFixed(4)} · error, nothing written ${S.l.toFixed(4)}`;tip.style.left=Math.min(Math.max(r.left-fr.left+r.width/2,150),fr.width-150)+'px';tip.style.top=(r.top-fr.top-36)+'px';tip.classList.add('on')},hide=()=>{c.classList.remove('hov');el.classList.remove('h');tip.classList.remove('on')};
+ el.addEventListener('pointerenter',show);el.addEventListener('pointerleave',hide);el.addEventListener('focus',show);el.addEventListener('blur',hide);return el});
+// axis
+const AX=[0,.5,1].map(t=>{const x=X0+t*W,l=document.createElementNS(NS,'line');l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',226);l.setAttribute('y2',232);l.setAttribute('stroke','var(--faint)');l.setAttribute('stroke-linecap','round');const tx=document.createElementNS(NS,'text');tx.setAttribute('x',x);tx.setAttribute('y',248);tx.setAttribute('font-size','12');tx.setAttribute('fill','var(--mut)');tx.setAttribute('text-anchor',t===0?'start':t===1?'end':'middle');if(t===0)tx.setAttribute('x',X0);if(t===1)tx.setAttribute('x',X0+W);const gg=document.createElementNS(NS,'g');gg.append(l,tx);g.appendChild(gg);return tx});
+let started=false;
+function draw(){const S=[NOKEY,PERCALL,INTENT].map(p=>solve(V,p));const mx=Math.max(...S.map(s=>s.d)),top=[.1,.25,.5,1].find(t=>mx<=t*.9)||1;
+ AX[0].textContent='0%';AX[1].textContent=(top*50).toFixed(top*50<10?1:0).replace(/\.0$/,'')+'%';AX[2].textContent=Math.round(top*100)+'%';
+ rowsEl.forEach((el,i)=>{const s=S[i],w=started?s.d/top*W:0;el._set(s);const ww=Math.max(w,s.d>0?3:0);const fr=el.querySelector('rect.f');fr.style.width=ww+'px';fr.setAttribute('rx',Math.min(6,ww/2));
+  const v=el.querySelector('text.v');v.style.transform='translateX('+ww+'px)';v.textContent=(s.d*100).toFixed(2)+'%';
+  el.querySelector('text.n').textContent=s.c.toFixed(4)+' ledger entries on average';
+  el.setAttribute('aria-label',`${POL[i][0]}: applied twice ${(s.d*100).toFixed(2)} percent, ${s.c.toFixed(4)} ledger entries on average`)});
+ C.forEach(([k,,mn,mx2,,f])=>{outs[k].textContent=f(V[k]);ins[k].style.setProperty('--p',((V[k]-mn)/(mx2-mn)*100)+'%')})}
+E('pol-reset').onclick=()=>{Object.assign(V,DEF);C.forEach(([k])=>ins[k].value=V[k]);draw()};
+if(RM){started=true}
+draw();
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();started=true;draw()},{threshold:.4}).observe(c);
+})();
+})();</script>

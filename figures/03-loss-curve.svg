@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="Validation loss falls from 4.2 to 1.589 over 6,000 steps, crossing the bigram baseline early">
+<title>Validation loss falls from 4.2 to 1.589 over 6,000 steps, crossing the bigram baseline early</title>
+<rect width="720" height="340" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="17.0" font-weight="560" fill="#1a1c1e" text-anchor="start" >Training: validation loss by step</text>
+<text x="24.0" y="56.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#6e7378" text-anchor="start" >One run, seed 1337, 6,000 steps on a 4-core CPU in 51 minutes</text>
+<line x1="70.0" y1="283.0" x2="680.0" y2="283.0" stroke="#e3e6e9" stroke-width="1.5"/>
+<text x="62.0" y="287.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="end" >1.5</text>
+<line x1="70.0" y1="248.0" x2="680.0" y2="248.0" stroke="#e3e6e9" stroke-width="1.5"/>
+<text x="62.0" y="252.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="end" >2.0</text>
+<line x1="70.0" y1="213.0" x2="680.0" y2="213.0" stroke="#e3e6e9" stroke-width="1.5"/>
+<text x="62.0" y="217.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="end" >2.5</text>
+<line x1="70.0" y1="178.0" x2="680.0" y2="178.0" stroke="#e3e6e9" stroke-width="1.5"/>
+<text x="62.0" y="182.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="end" >3.0</text>
+<line x1="70.0" y1="143.0" x2="680.0" y2="143.0" stroke="#e3e6e9" stroke-width="1.5"/>
+<text x="62.0" y="147.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="end" >3.5</text>
+<line x1="70.0" y1="108.0" x2="680.0" y2="108.0" stroke="#e3e6e9" stroke-width="1.5"/>
+<text x="62.0" y="112.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="end" >4.0</text>
+<text x="70.0" y="310.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="middle" >0</text>
+<text x="273.3" y="310.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="middle" >2,000</text>
+<text x="476.7" y="310.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="middle" >4,000</text>
+<text x="680.0" y="310.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="middle" >6,000</text>
+<line x1="70.0" y1="214.3" x2="680.0" y2="214.3" stroke="#6e7378" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="680.0" y="206.3" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="end" >bigram counts 2.482</text>
+<path d="M70.0 93.6 L95.4 219.7 L120.8 232.2 L146.2 241.0 L171.7 246.2 L197.1 250.9 L222.5 253.7 L247.9 255.1 L273.3 258.4 L298.8 261.0 L324.2 263.2 L349.6 264.6 L375.0 265.8 L400.4 268.3 L425.8 269.8 L451.2 270.9 L476.7 271.8 L502.1 273.6 L527.5 274.0 L552.9 274.6 L578.3 275.1 L603.8 275.7 L629.2 276.2 L654.6 276.3 L680.0 276.8" fill="none" stroke="#2f6fd6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="680.0" cy="276.8" r="5" fill="#2f6fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="676.0" y="260.8" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="500" fill="#2f6fd6" text-anchor="end" >1.589</text>
+<text x="70.0" y="330.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="start" >step</text>
+</svg>

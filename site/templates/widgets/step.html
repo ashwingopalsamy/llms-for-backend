@@ -1,0 +1,31 @@
+<figure class="rv" id="stepfig">
+<svg id="c2" class="fig" viewBox="0 0 600 270" role="img" aria-label="Backward pass on y = a·a + a at a = 3"><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">y = a·a + a at a = 3</text><text x="24" y="50" font-size="12" fill="var(--mut)">Values first. Gradients then flow back from y, one step at a time.</text>
+<path class="e" id="e1" d="M128 146 C 180 90, 240 90, 278 132"/><path class="e" id="e2" d="M132 156 L 276 146"/><path class="e" id="e3" d="M322 146 L 468 156"/><path class="e" id="e4" d="M124 172 C 230 250, 390 250, 472 172"/>
+<g class="nd" id="na"><circle cx="106" cy="156" r="22"/><text x="106" y="161" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">a</text><text x="106" y="200" text-anchor="middle" font-size="12" fill="var(--sky)">value 3</text><text class="g" id="ga" x="106" y="216" text-anchor="middle" font-size="12" fill="var(--alt)">grad 0</text></g>
+<g class="nd" id="nm"><circle cx="300" cy="146" r="22"/><text x="300" y="151" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">m</text><text x="300" y="112" text-anchor="middle" font-size="12" fill="var(--mut)">m = a·a</text><text x="300" y="190" text-anchor="middle" font-size="12" fill="var(--sky)">value 9</text><text class="g" id="gm" x="300" y="206" text-anchor="middle" font-size="12" fill="var(--alt)">grad 1</text></g>
+<g class="nd" id="ny"><circle cx="494" cy="156" r="22"/><text x="494" y="161" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">y</text><text x="494" y="122" text-anchor="middle" font-size="12" fill="var(--mut)">y = m + a</text><text x="494" y="200" text-anchor="middle" font-size="12" fill="var(--sky)">value 12</text><text class="g" id="gy" x="494" y="216" text-anchor="middle" font-size="12" fill="var(--alt)">grad 1</text></g></svg>
+<div class="btns"><button class="btn pri" id="step">Start backward pass</button><button class="btn" id="reset" disabled>Reset</button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+<figcaption id="cap" aria-live="polite">Press the button to walk the backward pass one step at a time.</figcaption></figure>
+
+<script>(()=>{
+(function(){if(!$('#c2'))return;const E=id=>document.getElementById(id);
+const st=[
+ {on:[],g:{gy:'grad 1'},n:'ny',t:'Step 1 of 4. Start at y. The gradient of y with respect to itself is 1.'},
+ {on:['e3','e4'],g:{gm:'grad 1',ga:'grad 1'},n:'nm',t:'Step 2 of 4. y = m + a. Addition passes the gradient through unchanged, so m gets 1 and a gets 1.'},
+ {on:['e1'],g:{ga:'grad 1 + 3 = 4'},n:'na',t:'Step 3 of 4. m = a·a. The first use of a gets the other factor, 3, times m’s gradient, 1. a now has 1 + 3 = 4.'},
+ {on:['e2'],g:{ga:'grad 1 + 3 + 3 = 7'},n:'na',t:'Step 4 of 4. The second use adds another 3. a ends with 7, which matches dy/da = 2a + 1 at a = 3.'}];
+const edges=['e1','e2','e3','e4'];let k=0;
+edges.forEach(id=>{const p=E(id),l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=0;p.dataset.l=l});
+function paint(prev){edges.forEach(id=>{const p=E(id);p.classList.remove('on')});
+ const lit=new Set();for(let i=0;i<k;i++)st[i].on.forEach(x=>lit.add(x));
+ edges.forEach(id=>{const p=E(id);if(lit.has(id)){p.classList.add('on');if(st[k-1]&&st[k-1].on.includes(id)&&k>prev){p.style.transition='none';p.style.strokeDashoffset=-p.dataset.l;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .8s var(--ease)';p.style.strokeDashoffset=0}}else{p.style.transition='none';p.style.strokeDashoffset=0}});
+ const vals={};for(let i=0;i<k;i++)Object.assign(vals,st[i].g);
+ ['ga','gm','gy'].forEach(id=>{const el=E(id);if(vals[id]){const ch=el.textContent!==vals[id]||!el.classList.contains('on');el.textContent=vals[id];el.classList.add('on');if(ch&&k>prev){el.classList.remove('tick');el.getBoundingClientRect();el.classList.add('tick')}}else el.classList.remove('on','tick')});
+ if(k>prev){const n=E(st[k-1].n);n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),320)}
+ $$('.dots i').forEach((d,i)=>d.classList.toggle('on',i<k));
+ E('cap').textContent=k?st[k-1].t:'Press the button to walk the backward pass one step at a time.';
+ E('step').textContent=k===0?'Start backward pass':k===st.length?'Done':'Next step';E('step').disabled=k===st.length;E('reset').disabled=k===0}
+E('step').onclick=()=>{if(k<st.length){k++;paint(k-1)}};E('reset').onclick=()=>{k=0;paint(1)};
+document.addEventListener('keydown',e=>{const f=$('#stepfig').getBoundingClientRect();if(f.top>innerHeight||f.bottom<0)return;if(e.key==='ArrowRight'&&k<st.length&&!/INPUT/.test(document.activeElement.tagName)){k++;paint(k-1)}if(e.key==='ArrowLeft'&&k>0&&!/INPUT/.test(document.activeElement.tagName)){k--;paint(k+1)}});
+paint(0)})();
+})();</script>

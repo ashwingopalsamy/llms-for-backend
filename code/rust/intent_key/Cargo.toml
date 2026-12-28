@@ -1,0 +1,7 @@
+[package]
+name = "intent_key"
+version = "0.1.0"
+edition = "2021"
+description = "The Go idempotency.Intent.Key, byte for byte, with no dependencies"
+
+[dependencies]

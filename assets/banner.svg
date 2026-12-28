@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-labelledby="t d"><title id="t">LLMs for backend engineers</title><desc id="d">Series logo: tokens on the left cross a dashed trust boundary into a ledger that writes once. Title and subtitle beside it.</desc>
+<rect width="960" height="240" rx="24" fill="#f6f7f8"/>
+<g transform="translate(56,56)">
+<rect x="18" y="38" width="34" height="14" rx="6" fill="#2f6fd6"/>
+<rect x="24" y="58" width="28" height="14" rx="6" fill="#a9c4ef"/>
+<rect x="18" y="78" width="34" height="14" rx="6" fill="#a9c4ef"/>
+<line x1="64" y1="26" x2="64" y2="102" stroke="#c98a1b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="76" y="40" width="34" height="48" rx="6" fill="#dcf1e6" stroke="#2f9e6a" stroke-width="1.5"/>
+<path d="M85 64 l7 7 l12 -14" fill="none" stroke="#2f9e6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="224" y="116" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="44" font-weight="560" fill="#1a1c1e">LLMs for backend engineers</text>
+<text x="225" y="158" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="400" fill="#6e7378">Six parts, from the next token to an agent that can move money.</text>
+</svg>

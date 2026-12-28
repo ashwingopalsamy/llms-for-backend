@@ -1,0 +1,85 @@
+<figure class="rv" id="gdfig">
+<svg id="gd-s" class="fig" viewBox="0 0 600 392" role="img" aria-label="The guard's checks, in the order Check runs them"><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">Send a payment through Guard.Check</text><text x="24" y="50" font-size="12" fill="var(--mut)" id="gd-lim"></text></svg>
+<div class="gd-c" id="gd-c">
+<div class="gd-r"><label for="gd-amt">Amount</label><input id="gd-amt" type="range" min="1" max="1500" step="1" value="250"><output id="gd-av"></output></div>
+<div class="gd-r"><label for="gd-sp">Spent today</label><input id="gd-sp" type="range" min="0" max="5000" step="50" value="0"><output id="gd-sv"></output></div>
+<div class="gd-r"><span class="lbl">Currency</span><div class="chips" role="group" aria-label="Currency" id="gd-cur"><button class="chip on" data-v="EUR">EUR</button><button class="chip" data-v="USD">USD</button></div><span></span></div>
+<div class="gd-r"><span class="lbl">Payee</span><div class="chips" role="group" aria-label="Payee" id="gd-pay"><button class="chip on" data-v="acme-supplies">acme-supplies</button><button class="chip" data-v="acme-supplies-new-bank">acme-supplies-new-bank</button></div><span></span></div>
+<div class="gd-r"><span class="lbl">Untrusted input</span><div class="chips" role="group" aria-label="Tainted input" id="gd-tn"><button class="chip on" data-v="0">No</button><button class="chip" data-v="1">Yes, tainted</button></div><span></span></div>
+</div>
+<div class="btns"><button class="btn pri" id="gd-go">Replay the checks</button></div>
+<figcaption>Change anything and the checks run again, top to bottom. The first check that decides stops the rest, exactly like the <code>return</code>s in <code>Check</code>.</figcaption></figure>
+<style>
+#gdfig .gd-r{display:grid;grid-template-columns:9em 1fr 5.5em;gap:12px;align-items:center;margin:2px var(--gx,24px) 0;font-size:13px;color:var(--mut)}
+#gdfig .gd-r output{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+#gdfig .gd-r .chips{justify-self:start;flex-wrap:wrap;border-radius:16px}
+#gdfig .gd-c{margin-top:4px}
+#gdfig .gd-k .ic{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:fill .3s var(--ease),stroke .3s var(--ease);transform-box:fill-box;transform-origin:center}
+#gdfig .gd-k .gl{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+#gdfig .gd-k .row{fill:none;stroke:var(--sky);stroke-width:1.5;opacity:0;transition:opacity .2s}
+#gdfig .gd-k .tt,#gdfig .gd-k .dt{transition:opacity .3s}#gdfig .gd-k .tg{opacity:0;transition:opacity .25s}
+#gdfig .gd-k.run .ic{stroke:var(--sky);fill:var(--skyw)}#gdfig .gd-k.run .row{opacity:1}
+#gdfig .gd-k.ok .ic{stroke:var(--green);fill:var(--greenw)}#gdfig .gd-k.ok .gl.ok{opacity:1;stroke:var(--green)}#gdfig .gd-k.ok .tg{opacity:1;fill:var(--green)}
+#gdfig .gd-k.deny .ic{stroke:var(--alt);fill:var(--altw)}#gdfig .gd-k.deny .gl.x{opacity:1;stroke:var(--alt)}#gdfig .gd-k.deny .tg{opacity:1;fill:var(--alt)}
+#gdfig .gd-k.appr .ic{stroke:var(--sky);fill:var(--skyw)}#gdfig .gd-k.appr .gl.q{opacity:1;stroke:var(--sky)}#gdfig .gd-k.appr .tg{opacity:1;fill:var(--sky)}
+#gdfig .gd-k.skip .tt,#gdfig .gd-k.skip .dt{opacity:.4}#gdfig .gd-k.skip .tg{opacity:1;fill:var(--faint)}
+#gdfig .gd-k.pop .ic{animation:gdpop .45s var(--spring)}@keyframes gdpop{0%{transform:scale(.7)}100%{transform:none}}
+#gdfig .gd-o rect{transition:fill .35s var(--ease),stroke .35s var(--ease)}
+#gdfig .gd-o.deny rect{fill:var(--altw);stroke:var(--alt)}#gdfig .gd-o.appr rect{fill:var(--skyw);stroke:var(--sky)}#gdfig .gd-o.allow rect{fill:var(--greenw);stroke:var(--green)}
+#gdfig .gd-o.deny .oc{fill:var(--alt)}#gdfig .gd-o.appr .oc{fill:var(--sky)}#gdfig .gd-o.allow .oc{fill:var(--green)}
+#gdfig .gd-o .ob{transition:opacity .3s}
+#gdfig .btns{margin-top:12px}
+@media(max-width:600px){#gdfig .gd-r{grid-template-columns:8em 1fr 5em;max-width:calc(100vw - 64px);position:sticky;left:0}}
+</style>
+<script>(()=>{
+(function(){const fig=$('#gdfig');if(!fig)return;const NS='http://www.w3.org/2000/svg',E=id=>document.getElementById(id),svg=E('gd-s');
+// limits and registry as in newGuard() in code/guard/guard_test.go
+const LIM={cur:'EUR',per:500_00,daily:5000_00},REG={'acme-supplies':'Acme Supplies GmbH'};
+const money=(m,c)=>(m/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+(c?' '+c:'');
+E('gd-lim').textContent=`Limits: ${LIM.cur} only · per payment ${money(LIM.per)} · daily cap ${money(LIM.daily)} · payee registry: acme-supplies`;
+const K=[['Is the currency allowed?'],['Is the payee on file?'],['Is the daily cap respected?'],['Is the amount within the per-payment limit?'],['Is the run free of untrusted content?']];
+const rows=K.map((k,i)=>{const y=70+i*46,g=document.createElementNS(NS,'g');g.setAttribute('class','gd-k');
+ g.innerHTML=`<rect class="row" x="12" y="${y-6}" width="576" height="44" rx="12"/><circle class="ic" cx="42" cy="${y+16}" r="10"/><path class="gl ok" d="M37.5 ${y+16.2}l3.2 3.2 5.6-6.4"/><path class="gl x" d="M38.5 ${y+12.5}l7 7M45.5 ${y+12.5}l-7 7"/><path class="gl q" d="M42 ${y+11.5}v5.5M42 ${y+20.2}v.1"/><text class="tt" x="66" y="${y+13}" font-size="14" fill="var(--ink)">${i+1}. ${k[0]}</text><text class="dt" x="66" y="${y+30}" font-size="12" fill="var(--mut)" style="font-family:'Geist Mono Variable',ui-monospace,monospace"></text><text class="tg" x="576" y="${y+20}" font-size="12" text-anchor="end"></text>`;
+ svg.appendChild(g);return g});
+const og=document.createElementNS(NS,'g');og.setAttribute('class','gd-o');og.setAttribute('role','status');
+og.innerHTML=`<rect x="24" y="304" width="552" height="72" rx="12" fill="var(--wash)" stroke="var(--rule)" stroke-width="1.5"/><text class="oc" x="48" y="334" font-size="12" fill="var(--mut)">Decision.Outcome</text><text class="ob" x="48" y="362" font-size="20" font-weight="560" fill="var(--ink)" id="gd-oc">Waiting</text><text class="ob" x="552" y="334" font-size="12" fill="var(--mut)" text-anchor="end" id="gd-on"></text><text class="ob" x="552" y="362" font-size="13" fill="var(--ink)" text-anchor="end" id="gd-or"></text>`;
+svg.appendChild(og);
+const st={amt:250_00,sp:0,cur:'EUR',pay:'acme-supplies',taint:false};
+function evalG(){const r=[],d=(i,t,tag,o)=>({i,t,tag,o});
+ // mirrors Guard.Check in code/guard/guard.go, in order
+ const c1=st.cur!==LIM.cur;r[0]={d:`"${st.cur}" ${c1?'!=':'=='} "${LIM.cur}"`};
+ if(c1)return{r,at:0,out:'Deny',s:'deny',reason:'currency '+st.cur+' is not allowed on this account'};
+ const known=st.pay in REG;r[1]={d:known?`Payee("${st.pay}") -> ${REG[st.pay]}`:`Payee("${st.pay}") -> not found`};
+ if(!known)return{r,at:1,out:'Deny',s:'deny',reason:'payee '+st.pay+' is not on file'};
+ const tot=st.sp+st.amt,cap=tot>LIM.daily;r[2]={d:`${money(st.sp)} + ${money(st.amt)} = ${money(tot)} ${cap?'>':'<='} ${money(LIM.daily)}`};
+ if(cap)return{r,at:2,out:'Deny',s:'deny',reason:'daily cap reached'};
+ const big=st.amt>LIM.per;r[3]={d:`${money(st.amt)} ${big?'>':'<='} ${money(LIM.per)}`};
+ if(big)return{r,at:3,out:'NeedApproval',s:'appr',reason:'amount is above the per-payment limit'};
+ r[4]={d:`run.Tainted == ${st.taint}`};
+ if(st.taint)return{r,at:4,out:'NeedApproval',s:'appr',reason:'the run has read untrusted content'};
+ return{r,at:-1,out:'Allow',s:'allow',reason:''}}
+const STR={Allow:'"allow"',NeedApproval:'"need approval"',Deny:'"deny"'};
+let timers=[],seq=0;
+const set=(g,cls,d,tag)=>{g.classList.remove('run','ok','deny','appr','skip');if(cls)g.classList.add(cls);if(d!=null)g.querySelector('.dt').textContent=d;g.querySelector('.tg').textContent=tag||''};
+const oc=E('gd-oc'),on=E('gd-on'),or=E('gd-or');
+function outcome(v,res){og.setAttribute('class','gd-o '+(res?res.s:''));oc.textContent=res?res.out:'Checking';on.textContent=res?'String() '+STR[res.out]:'';or.textContent=res?(res.reason?'Reason: '+res.reason:'Payment is passed to the tool'):'';
+ og.setAttribute('aria-label',res?`Outcome ${res.out}${res.reason?', '+res.reason:''}`:'Checking')}
+function final(res){rows.forEach((g,i)=>{if(res.at<0||i<res.at)set(g,'ok',res.r[i].d,'pass');else if(i===res.at)set(g,res.s,res.r[i].d,res.out);else set(g,'skip','not reached','skipped')});outcome(0,res)}
+function run(anim){timers.forEach(clearTimeout);timers=[];const res=evalG(),my=++seq;
+ if(!anim||RM){final(res);return}
+ rows.forEach(g=>set(g,'','',''));outcome(0,null);const last=res.at<0?4:res.at,T=240;
+ for(let i=0;i<5;i++){const g=rows[i];
+  if(i<=last){timers.push(setTimeout(()=>{if(my===seq)set(g,'run','','')},i*T));
+   timers.push(setTimeout(()=>{if(my!==seq)return;set(g,i<res.at||res.at<0?'ok':res.s,res.r[i].d,i<res.at||res.at<0?'pass':res.out);g.classList.add('pop')},i*T+160))}
+  else timers.push(setTimeout(()=>{if(my===seq)set(g,'skip','not reached','skipped')},last*T+300+(i-last)*50))}
+ timers.push(setTimeout(()=>{if(my===seq)outcome(0,res)},last*T+260))}
+const amt=E('gd-amt'),sp=E('gd-sp');
+function vals(){st.amt=+amt.value*100;st.sp=+sp.value*100;E('gd-av').textContent=money(st.amt);E('gd-sv').textContent=money(st.sp);amt.style.setProperty('--p',((amt.value-1)/1499*100)+'%');sp.style.setProperty('--p',(sp.value/5000*100)+'%')}
+[amt,sp].forEach(i=>{i.addEventListener('input',()=>{vals();run(false)});i.addEventListener('change',()=>run(true))});
+const grp=(id,fn)=>$$('#'+id+' .chip').forEach(b=>b.onclick=()=>{$$('#'+id+' .chip').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v);run(true)});
+grp('gd-cur',v=>st.cur=v);grp('gd-pay',v=>st.pay=v);grp('gd-tn',v=>st.taint=v==='1');
+E('gd-go').onclick=()=>run(true);
+vals();run(false);
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();run(true)},{threshold:.4}).observe(svg);
+})();
+})();</script>

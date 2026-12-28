@@ -1,0 +1,56 @@
+<figure class="rv" id="attfig">
+<svg id="att-svg" class="fig" viewBox="0 0 600 330" tabindex="0" role="group" aria-label="Attention weights. Use left and right arrow keys to choose the query character."><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">Where one character looks</text><text id="att-sub" x="24" y="50" font-size="12" fill="var(--mut)"></text>
+<g id="att-arcs"></g><g id="att-bars"></g><g id="att-cells"></g>
+<text x="24" y="322" font-size="12" fill="var(--mut)">Bar height: the weight the selected character gives each character, itself in the second colour.</text></svg>
+<div class="att-sel" role="group" aria-label="Choose layer and head"><span class="att-h"></span><span class="att-h">head 0</span><span class="att-h">head 1</span><span class="att-h">head 2</span><span class="att-h">head 3</span></div>
+<div id="att-grid" class="att-sel"></div>
+<div id="att-rd" class="att-rd" aria-live="polite"></div>
+<figcaption>Hover, tap or use the left and right arrow keys to pick a character; arcs and bars show how it splits its attention over the characters before it. Pick another head to compare, such as layer 1 head 2, which looks for the start of a line.</figcaption></figure>
+<style>
+#att-svg{outline:none}#att-svg:focus-visible{outline:1.5px solid var(--sky);outline-offset:-4px;border-radius:12px}
+#att-svg .ac{fill:none;stroke:var(--sky);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease),opacity .3s,stroke-width .3s}
+#att-svg .ab{fill:var(--sky);transition:y .45s var(--spring),height .45s var(--spring),opacity .3s}#att-svg .ab.s{fill:var(--alt)}
+#att-svg .ce rect{fill:transparent;stroke:var(--rule);stroke-width:1.5;transition:fill .2s,stroke .2s}#att-svg .ce text{font:400 13px "Geist Mono Variable",ui-monospace,monospace;fill:var(--ink);transition:opacity .2s}
+#att-svg .ce{cursor:pointer}#att-svg .ce.f text{opacity:.3}#att-svg .ce.q rect{fill:var(--skyw);stroke:var(--sky)}#att-svg .ce.q text{opacity:1}
+.att-sel{display:grid;grid-template-columns:48px repeat(4,56px);gap:6px;margin:6px var(--gx,24px) 0;align-items:center}.att-sel+.att-sel{margin-top:4px}
+.att-h{font-size:12px;color:var(--mut);text-align:center}.att-sel .att-h:first-child{text-align:left}
+.att-b{all:unset;cursor:pointer;box-sizing:border-box;height:28px;border-radius:999px;border:1px solid var(--rule);text-align:center;font-size:12px;line-height:26px;color:var(--mut);font-variant-numeric:tabular-nums;transition:background-color .2s,color .15s,border-color .15s,transform 70ms}
+.att-b:hover{color:var(--ink);border-color:var(--line)}.att-b:active{transform:scale(.94)}.att-b.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.att-b:focus-visible{outline:1.5px solid var(--sky);outline-offset:2px}
+.att-l{font-size:12px;color:var(--mut)}
+.att-rd{margin:10px var(--gx,24px) 0;font-size:13px;color:var(--ink);min-height:3.2em;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.att-sel,.att-rd{position:sticky;left:0;max-width:calc(100vw - 64px)}}
+</style>
+<script>(()=>{const A=__DATA(figures/data/attn.json)__;
+(function(){const svg=$('#att-svg');if(!svg)return;const NS='http://www.w3.org/2000/svg',P=[...A.prompt],n=P.length;
+const X0=24,W=552,cw=W/n,cx=i=>X0+cw*(i+.5),CY=204,BY=292,BH=52;
+const nm=c=>c===' '?'space':c,gl=c=>c===' '?'␣':c;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+// default head: computed. Among heads whose largest weight for the last query is on neither the first token nor the query itself, take the sharpest.
+let best=null;for(let l=0;l<4;l++)for(let h=0;h<4;h++){const r=A[`L${l}H${h}`][n-1];let m=0;r.forEach((v,j)=>{if(v>r[m])m=j});if(m!==0&&m!==n-1&&(!best||r[m]>best.v))best={l,h,v:r[m]}}
+let L=best?best.l:0,H=best?best.h:0,q=n-1;
+const arcs=$('#att-arcs'),bars=$('#att-bars'),cells=$('#att-cells'),ac=[],ab=[],ce=[];
+for(let i=0;i<n;i++){const a=el('path',{class:'ac',pathLength:1,opacity:0});arcs.appendChild(a);ac.push(a);
+ const b=el('rect',{class:'ab',x:cx(i)-4,width:8,rx:4,y:BY,height:0});bars.appendChild(b);ab.push(b);
+ const g=el('g',{class:'ce'});g.innerHTML=`<rect x="${X0+cw*i+.75}" y="${CY}" width="${cw-1.5}" height="26" rx="4"/><text x="${cx(i)}" y="${CY+18}" text-anchor="middle">${gl(P[i])}</text>`;cells.appendChild(g);ce.push(g);
+ g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')pick(i)});g.addEventListener('pointerdown',()=>pick(i))}
+const grid=$('#att-grid'),btn={};
+for(let l=0;l<4;l++){const s=document.createElement('span');s.className='att-l';s.textContent='layer '+l;grid.appendChild(s);
+ for(let h=0;h<4;h++){const b=document.createElement('button');b.className='att-b';b.textContent=`L${l}H${h}`;b.setAttribute('aria-label',`Layer ${l}, head ${h}`);b.onclick=()=>{L=l;H=h;paint(true)};grid.appendChild(b);btn[l+','+h]=b}}
+function pick(i){if(i===q)return;q=Math.max(0,Math.min(n-1,i));paint(false)}
+function paint(redraw){const w=A[`L${L}H${H}`][q];
+ for(const k in btn)btn[k].classList.toggle('on',k===L+','+H);
+ for(let i=0;i<n;i++){const v=i<=q?w[i]:0,c=ce[i];c.classList.toggle('q',i===q);c.classList.toggle('f',i>q);
+  const bh=v>0?Math.max(1.5,v*BH/Math.max(...w)*Math.min(1,Math.max(...w)*1.6)):0;
+  ab[i].setAttribute('y',BY-bh);ab[i].setAttribute('height',bh);ab[i].classList.toggle('s',i===q);ab[i].style.opacity=v>0?.35+.65*Math.min(1,v*2.5):0;
+  const a=ac[i];if(i<q&&v>.004){const x1=cx(i),x2=cx(q),span=x2-x1,h=Math.min(120,10+span*.32);
+   a.setAttribute('d',`M${x2} ${CY-2}Q${(x1+x2)/2} ${CY-2-h*2} ${x1} ${CY-2}`);a.style.strokeWidth=(1+v*5).toFixed(2);a.setAttribute('opacity',(.18+.82*Math.min(1,Math.sqrt(v)*1.5)).toFixed(2));
+   if(!RM){a.style.transition='none';a.style.strokeDashoffset=1;a.getBoundingClientRect();a.style.transition='';a.style.strokeDashoffset=0}}else a.setAttribute('opacity',0)}
+ let m=0;w.forEach((v,j)=>{if(v>w[m])m=j});const ord=w.map((v,j)=>[v,j]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+ $('#att-sub').textContent=`Layer ${L}, head ${H} · query “${nm(P[q])}” at position ${q+1} of ${n} · looks only left`;
+ $('#att-rd').innerHTML=q===0?`“${nm(P[q])}” is the first character, so it can only attend to itself: weight 100%.`:`Biggest weight: <strong>${(w[m]*100).toFixed(0)}%</strong> on “${nm(P[m])}” (position ${m+1})${m===q?', itself':''}. Next: `+ord.slice(1).map(([v,j])=>`${(v*100).toFixed(0)}% on “${nm(P[j])}” (${j+1})`).join(', ')+`. The weights over positions 1 to ${q+1} sum to 100%.`}
+svg.addEventListener('keydown',e=>{const d={ArrowLeft:q-1,ArrowRight:q+1,Home:0,End:n-1}[e.key];if(d===undefined)return;e.preventDefault();pick(d)});
+paint(true);
+if(!RM){ac.forEach(a=>{a.style.transition='none';a.style.strokeDashoffset=1});ab.forEach(b=>{b.style.transition='none';b.setAttribute('height',0);b.setAttribute('y',BY)});
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();ab.forEach(b=>b.style.transition='');paint(true)},{threshold:.5}).observe(svg)}
+})();
+})();</script>

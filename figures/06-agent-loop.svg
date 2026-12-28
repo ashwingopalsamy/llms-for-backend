@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" role="img" aria-label="Agent loop diagram with the model on one side of a trust boundary and the runtime on the other">
+<title>Agent loop diagram with the model on one side of a trust boundary and the runtime on the other</title>
+<rect width="780" height="360" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="18.2" font-weight="560" fill="#1a1c1e" text-anchor="start" >An agent loop is a request handler with an untrusted client</text>
+<text x="24.0" y="56.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="400" fill="#6e7378" text-anchor="start" >The model only writes text. Everything that touches money happens on the runtime side of the line.</text>
+<rect x="30.0" y="80.0" width="250.0" height="250.0" rx="6" fill="#dbe7fa" stroke="none" stroke-width="0" opacity="1"/>
+<text x="48.0" y="106.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="500" fill="#2f6fd6" text-anchor="start" >Model (untrusted output)</text>
+<rect x="330.0" y="80.0" width="420.0" height="250.0" rx="6" fill="#f1f3f5" stroke="none" stroke-width="0" opacity="1"/>
+<text x="348.0" y="106.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="500" fill="#1a1c1e" text-anchor="start" >Runtime (your code, your rules)</text>
+<line x1="305.0" y1="72.0" x2="305.0" y2="340.0" stroke="#c98a1b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="305.0" y="352.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.8" font-weight="400" fill="#c98a1b" text-anchor="middle" >trust boundary</text>
+<rect x="60.0" y="140.0" width="190.0" height="44.0" rx="6" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" opacity="1"/>
+<text x="155.0" y="167.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="400" fill="#1a1c1e" text-anchor="middle" >next-token sampling</text>
+<rect x="60.0" y="230.0" width="190.0" height="44.0" rx="6" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" opacity="1"/>
+<text x="155.0" y="257.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="400" fill="#1a1c1e" text-anchor="middle" >emits a tool call as text</text>
+<rect x="360.0" y="230.0" width="170.0" height="44.0" rx="6" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" opacity="1"/>
+<text x="445.0" y="257.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="400" fill="#1a1c1e" text-anchor="middle" >parse + strict decode</text>
+<rect x="560.0" y="230.0" width="170.0" height="44.0" rx="6" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" opacity="1"/>
+<text x="645.0" y="257.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="400" fill="#1a1c1e" text-anchor="middle" >validate, authorize</text>
+<rect x="560.0" y="140.0" width="170.0" height="44.0" rx="6" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" opacity="1"/>
+<text x="645.0" y="167.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="400" fill="#1a1c1e" text-anchor="middle" >derive key, execute</text>
+<rect x="360.0" y="140.0" width="170.0" height="44.0" rx="6" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" opacity="1"/>
+<text x="445.0" y="167.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.9" font-weight="400" fill="#1a1c1e" text-anchor="middle" >result or error as text</text>
+<line x1="155.0" y1="184.0" x2="155.0" y2="222.0" stroke="#6e7378" stroke-width="1.5"/>
+<path d="M155.0 228.0 L151.1 219.9 L158.9 219.9 Z" fill="#6e7378"/>
+<line x1="250.0" y1="252.0" x2="352.0" y2="252.0" stroke="#1a1c1e" stroke-width="1.5"/>
+<path d="M358.0 252.0 L349.9 255.9 L349.9 248.1 Z" fill="#1a1c1e"/>
+<line x1="530.0" y1="252.0" x2="552.0" y2="252.0" stroke="#6e7378" stroke-width="1.5"/>
+<path d="M558.0 252.0 L549.9 255.9 L549.9 248.1 Z" fill="#6e7378"/>
+<line x1="645.0" y1="230.0" x2="645.0" y2="192.0" stroke="#6e7378" stroke-width="1.5"/>
+<path d="M645.0 186.0 L648.9 194.1 L641.1 194.1 Z" fill="#6e7378"/>
+<line x1="560.0" y1="162.0" x2="538.0" y2="162.0" stroke="#6e7378" stroke-width="1.5"/>
+<path d="M532.0 162.0 L540.1 158.1 L540.1 165.9 Z" fill="#6e7378"/>
+<line x1="360.0" y1="162.0" x2="258.0" y2="162.0" stroke="#2f6fd6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M252.0 162.0 L260.1 158.1 L260.1 165.9 Z" fill="#2f6fd6"/>
+</svg>

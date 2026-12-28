@@ -1,0 +1,40 @@
+<figure class="rv" id="lcfig">
+<svg id="lc-svg" class="fig" viewBox="0 0 600 340" tabindex="0" role="group" aria-label="Training and held-out loss by step. Use left and right arrow keys to move through the evaluation points."><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">Held-out loss falls below the bigram line</text><text x="24" y="50" font-size="12" fill="var(--mut)">go-tiny-gpt, 6,000 steps. Loss measured every 250 steps on training text and on held-out text.</text>
+<g id="lc-grid"></g>
+<line id="lc-bi" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/><line id="lc-un" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+<g id="lc-lab"></g>
+<path id="lc-tr" class="lc-l" fill="none" stroke="var(--alt)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path id="lc-va" class="lc-l" fill="none" stroke="var(--sky)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<g id="lc-end"></g>
+<g id="lc-ch" opacity="0"><line id="lc-cl" y1="70" y2="270" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/><circle id="lc-dt" r="5" fill="var(--card)" stroke="var(--alt)" stroke-width="1.5"/><circle id="lc-dv" r="5" fill="var(--card)" stroke="var(--sky)" stroke-width="1.5"/></g>
+<rect id="lc-hit" x="64" y="70" width="452" height="200" fill="transparent" style="touch-action:pan-y"/></svg>
+<div id="lc-rd" class="lc-rd" aria-live="polite"></div>
+<figcaption>Hover, touch or press the arrow keys to read the loss at any step. Both lines drop fast, then slowly; the gap between them at the end means the model has started to memorise.</figcaption></figure>
+<style>#lc-svg{outline:none}#lc-svg:focus-visible #lc-hit{stroke:var(--sky);stroke-width:1.5;rx:6}#lc-hit{cursor:crosshair}.lc-l{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease)}#lc-ch{transition:opacity .2s}
+.lc-rd{margin:6px var(--gx,24px) 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;min-height:26px;align-items:center}.lc-rd b{font-weight:500;color:var(--ink)}.lc-rd i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+@media(max-width:600px){.lc-rd{position:sticky;left:0;max-width:calc(100vw - 64px)}}</style>
+<script>(()=>{const R=__DATA(figures/data/tiny-gpt-shakespeare.csv)__;
+(function(){const svg=$('#lc-svg');if(!svg)return;const NS='http://www.w3.org/2000/svg';
+const V=R.filter(r=>r.val_loss!==null),BI=2.482,UN=Math.log(65);
+const X0=64,X1=516,Y0=270,Y1=70,XM=6000,LO=1,HI=4.5;
+const X=s=>X0+s/XM*(X1-X0),Y=l=>Y0-(l-LO)/(HI-LO)*(Y0-Y1),f3=v=>v.toFixed(3),fs=n=>n.toLocaleString('en-US');
+let g='';[1,2,3,4].forEach(l=>g+=`<line x1="${X0}" x2="${X1}" y1="${Y(l)}" y2="${Y(l)}" stroke="var(--rule)"/><text x="${X0-10}" y="${Y(l)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${l}</text>`);
+for(let s=0;s<=XM;s+=1000)g+=`<text x="${X(s)}" y="292" text-anchor="${s===0?'start':s===XM?'end':'middle'}" font-size="12" fill="var(--mut)">${fs(s)}</text>`;
+g+=`<text x="${X0}" y="316" font-size="12" fill="var(--mut)">training step</text>`;$('#lc-grid').innerHTML=g;
+const hl=(id,v)=>{const e=$(id);e.setAttribute('x1',X0);e.setAttribute('x2',X1);e.setAttribute('y1',Y(v));e.setAttribute('y2',Y(v))};hl('#lc-bi',BI);hl('#lc-un',UN);
+$('#lc-lab').innerHTML=`<text x="${X1}" y="${Y(BI)-6}" text-anchor="end" font-size="12" fill="var(--mut)">bigram baseline ${BI}</text><text x="${X1}" y="${Y(UN)-6}" text-anchor="end" font-size="12" fill="var(--mut)">uniform guess ${f3(UN)}</text>`;
+const pth=k=>V.map((r,i)=>(i?'L':'M')+X(r.step).toFixed(1)+' '+Y(r[k]).toFixed(1)).join('');$('#lc-tr').setAttribute('d',pth('train_loss'));$('#lc-va').setAttribute('d',pth('val_loss'));
+const L=V[V.length-1];let ty=Y(L.train_loss)+4,vy=Y(L.val_loss)+4;if(ty-vy<15){const m=(ty+vy)/2;vy=m-8;ty=m+8}
+$('#lc-end').innerHTML=`<text x="${X1+8}" y="${vy}" font-size="12" fill="var(--sky)" font-weight="500">val ${L.val_loss.toFixed(2)}</text><text x="${X1+8}" y="${ty}" font-size="12" fill="var(--alt)" font-weight="500">train ${L.train_loss.toFixed(2)}</text>`;
+let cur=V.length-1,shown=false;const ch=$('#lc-ch'),rd=$('#lc-rd');
+function show(i){cur=Math.max(0,Math.min(V.length-1,i));const r=V[cur],x=X(r.step);shown=true;ch.setAttribute('opacity',1);
+ $('#lc-cl').setAttribute('x1',x);$('#lc-cl').setAttribute('x2',x);$('#lc-dt').setAttribute('cx',x);$('#lc-dt').setAttribute('cy',Y(r.train_loss));$('#lc-dv').setAttribute('cx',x);$('#lc-dv').setAttribute('cy',Y(r.val_loss));
+ rd.innerHTML=`<span><b>Step ${fs(r.step)}</b></span><span><i style="background:var(--alt)"></i>train <b>${f3(r.train_loss)}</b></span><span><i style="background:var(--sky)"></i>val <b>${f3(r.val_loss)}</b></span><span>gap ${f3(r.val_loss-r.train_loss)}</span>`}
+function at(e){const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*600,s=(x-X0)/(X1-X0)*XM;let k=0,bd=1e9;V.forEach((r,i)=>{const d=Math.abs(r.step-s);if(d<bd){bd=d;k=i}});show(k)}
+const hit=$('#lc-hit');['pointermove','pointerdown'].forEach(t=>hit.addEventListener(t,at));
+svg.addEventListener('keydown',e=>{const m={ArrowLeft:cur-1,ArrowRight:cur+1,Home:0,End:V.length-1}[e.key];if(m===undefined)return;e.preventDefault();show(m)});
+svg.addEventListener('focus',()=>{if(!shown)show(cur)});
+show(V.length-1);
+if(!RM){const ls=$$('.lc-l');ls.forEach(l=>{l.style.transition='none';l.style.strokeDashoffset=1});ch.setAttribute('opacity',0);$('#lc-end').style.opacity=0;
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();ls.forEach(l=>{l.style.transition='';l.style.strokeDashoffset=0});setTimeout(()=>{ch.setAttribute('opacity',1);const e=$('#lc-end');e.style.transition='opacity .4s';e.style.opacity=1},1300)},{threshold:.5}).observe(svg)}
+})();
+})();</script>

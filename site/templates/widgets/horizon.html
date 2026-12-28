@@ -1,0 +1,80 @@
+<figure class="rv" id="horfig"><div class="tip" id="hor-tip"></div>
+<svg id="hor-c" class="fig" viewBox="0 0 600 404" role="group" aria-label="METR 50% time horizon for 26 models by release date, on a log scale"><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">How long a task models can finish, by release date</text><text x="24" y="50" font-size="12" fill="var(--mut)">METR TH1.1 · 50% time horizon, log scale · whiskers are the 95% interval</text><g id="hor-grid"></g><rect id="hor-band" y="76" height="228" rx="6" fill="var(--skyw)" opacity="0"/><path id="hor-fit" fill="none" stroke="var(--alt)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 0"/><g id="hor-pts"></g><rect id="hor-ov" x="64" y="76" width="512" height="228" fill="transparent" style="touch-action:pan-y;cursor:crosshair"/><g id="hor-strip"></g><text id="hor-big" x="24" y="392" font-size="22" font-weight="560" fill="var(--ink)"></text><text id="hor-sub" x="576" y="392" font-size="12" fill="var(--mut)" text-anchor="end"></text></svg>
+<div class="ctl"><span class="lbl">Select</span><div class="chips" role="group" aria-label="Selections"><button class="chip on" data-r="all">All models</button><button class="chip" data-r="old">2019 to 2022</button><button class="chip" data-r="new">2023 on</button></div></div>
+<div class="sr" id="hor-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<figcaption>Drag across the chart or the strip below it to pick models, or use the two handles with the arrow keys. The line is an unweighted least-squares fit on the log scale, over the models you picked.</figcaption></figure>
+<style>
+#horfig .hp{outline:none}#horfig .hp .d{transition:fill .25s var(--ease),stroke .25s,r .2s var(--spring)}#horfig .hp .w{transition:stroke .25s}
+#horfig .hp:focus-visible .d,#horfig .hp.h .d{stroke:var(--ink);stroke-width:1.5}
+#horfig .hp.off{opacity:.9}
+#horfig .hh{outline:none;cursor:ew-resize}#horfig .hh rect{fill:var(--card);stroke:var(--sky);stroke-width:1.5}#horfig .hh:focus-visible rect{stroke:var(--ink);stroke-width:2}
+#horfig #hor-big,#horfig #hor-sub{font-variant-numeric:tabular-nums}
+#horfig #hor-fit{transition:opacity .25s}
+</style>
+<script>(()=>{const D=__DATA(figures/data/metr_th11.csv)__;
+(function(){const fig=$('#horfig');if(!fig)return;const NS='http://www.w3.org/2000/svg',E=id=>document.getElementById(id),c=E('hor-c'),tip=E('hor-tip');
+// same year axis and fit as figures/animate.py: year + (day of year)/365.25, doubling = 365.25 / slope of log2(minutes)
+const yr=s=>{const [y,m,d]=s.split('-').map(Number);return y+(Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/864e5/365.25};
+const P=D.map(r=>({m:r.model,rel:r.release,x:yr(r.release),y:r.p50_min,lo:r.lo,hi:r.hi}));
+const L=64,R=576,T=76,B=304,x0=2019,x1=2026.6,y0=Math.log10(.01),y1=Math.log10(5000);
+const X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=m=>B-(Math.log10(m)-y0)/(y1-y0)*(B-T),iX=px=>x0+(px-L)/(R-L)*(x1-x0);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||c).appendChild(e);return e};
+const grid=E('hor-grid');
+[[1/60,'1 sec'],[1,'1 min'],[10,'10 min'],[60,'1 hour'],[480,'8 hours'],[2400,'40 hours']].forEach(([m,l])=>{el('line',{x1:L,x2:R,y1:Y(m),y2:Y(m),stroke:'var(--rule)'},grid);el('text',{x:L-8,y:Y(m)+4,'font-size':12,fill:'var(--mut)','text-anchor':'end'},grid).textContent=l});
+for(let y=2019;y<=2026;y++){el('line',{x1:X(y),x2:X(y),y1:B,y2:B+5,stroke:'var(--faint)','stroke-linecap':'round'},grid);el('text',{x:X(y),y:B+19,'font-size':12,fill:'var(--mut)','text-anchor':'middle'},grid).textContent=y}
+// brush strip
+const SY=B+30,SH=14,strip=E('hor-strip');
+el('rect',{x:L,y:SY,width:R-L,height:SH,rx:7,fill:'var(--wash)'},strip);
+const sel=el('rect',{x:L,y:SY,width:R-L,height:SH,rx:7,fill:'var(--sky)',opacity:.55},strip),stripHit=el('rect',{x:L-8,y:SY-8,width:R-L+16,height:SH+16,fill:'transparent',style:'touch-action:none;cursor:crosshair'},strip);
+let a=x0,b=x1,full=true;const MIN=.05;
+const mkH=(w)=>{const g=el('g',{class:'hh',tabindex:0,role:'slider','aria-label':w?'Start of selection':'End of selection','aria-valuemin':2019,'aria-valuemax':2026.6},strip);el('rect',{x:-5,y:SY-5,width:10,height:SH+10,rx:5},g);return g};
+const hA=mkH(1),hB=mkH(0);
+const dateOf=v=>{const ms=Date.UTC(Math.floor(v),0,1)+(v-Math.floor(v))*365.25*864e5;return new Date(ms).toISOString().slice(0,10)};
+const pts=P.map((p,i)=>{const g=el('g',{class:'hp',tabindex:0,role:'img'},E('hor-pts'));
+ g.innerHTML=`<line class="w" x1="${X(p.x)}" x2="${X(p.x)}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke-width="1.5" stroke-linecap="round"/><path class="w" d="M${X(p.x)-3} ${Y(p.lo)}h6M${X(p.x)-3} ${Y(p.hi)}h6" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle class="d" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" stroke="var(--card)" stroke-width="1.5"/>`;
+ g.setAttribute('aria-label',`${p.m}, ${p.rel}: ${fmt(p.y)}, 95% interval ${fmt(p.lo)} to ${fmt(p.hi)}`);
+ const on=()=>show(i),off=()=>hide(i);g.addEventListener('focus',on);g.addEventListener('blur',off);return g});
+function fmt(m){if(m<1)return Math.round(m*60)+' sec';if(m<120)return (+m.toFixed(1))+' min';return (+(m/60).toFixed(1))+' hours'}
+let hov=-1;function show(i){hov=i;pts[i].classList.add('h');const p=P[i],r=pts[i].querySelector('circle').getBoundingClientRect(),f=fig.getBoundingClientRect();
+ tip.innerHTML=`${p.m} · ${p.rel}<br>${fmt(p.y)} (${fmt(p.lo)} to ${fmt(p.hi)})`;tip.style.whiteSpace='nowrap';
+ const w=tip.offsetWidth||150;tip.style.left=Math.min(Math.max(r.left-f.left+r.width/2,w/2+8),f.width-w/2-8)+'px';tip.style.top=(r.top-f.top-52)+'px';tip.classList.add('on')}
+function hide(i){if(hov===i)hov=-1;pts[i].classList.remove('h');tip.classList.remove('on')}
+function fit(sub){if(sub.length<2)return null;const xs=sub.map(p=>p.x),ys=sub.map(p=>Math.log2(p.y)),n=xs.length,mx=xs.reduce((s,v)=>s+v,0)/n,my=ys.reduce((s,v)=>s+v,0)/n;
+ const den=xs.reduce((s,v)=>s+(v-mx)**2,0);if(den<1e-9)return null;const sl=xs.reduce((s,v,i)=>s+(v-mx)*(ys[i]-my),0)/den;return{mx,my,sl,days:365.25/sl}}
+window.__horfit=fit;
+let shown=0;
+function paint(){const sub=P.filter(p=>p.x>=a-1e-9&&p.x<=b+1e-9);P.forEach((p,i)=>{const on=sub.includes(p),g=pts[i];g.querySelector('.d').setAttribute('fill',on?'var(--sky)':'var(--card)');g.querySelector('.d').setAttribute('stroke',on?'var(--card)':'var(--faint)');g.querySelectorAll('.w').forEach(w=>w.setAttribute('stroke',on?'var(--skym)':'var(--rule)'))});
+ const band=E('hor-band');band.setAttribute('x',X(a));band.setAttribute('width',Math.max(0,X(b)-X(a)));band.setAttribute('opacity',full?0:1);
+ sel.setAttribute('x',X(a));sel.setAttribute('width',Math.max(2,X(b)-X(a)));
+ hA.setAttribute('transform',`translate(${X(a)} 0)`);hB.setAttribute('transform',`translate(${X(b)} 0)`);hA.setAttribute('aria-valuenow',a.toFixed(2));hB.setAttribute('aria-valuenow',b.toFixed(2));hA.setAttribute('aria-valuetext',dateOf(a));hB.setAttribute('aria-valuetext',dateOf(b));
+ const f=fit(sub),path=E('hor-fit'),big=E('hor-big'),sb=E('hor-sub');
+ if(f){const fa=Math.min(...sub.map(p=>p.x)),fb=Math.max(...sub.map(p=>p.x)),F=x=>Y(2**(f.my+f.sl*(x-f.mx)));path.setAttribute('d',`M${X(fa)} ${F(fa)}L${X(fb)} ${F(fb)}`);path.style.opacity=1;
+  big.textContent=(f.sl>0?Math.round(f.days):'—')+(f.sl>0?' days':'');sb.textContent=f.sl>0?`to double · fit over ${sub.length} of ${P.length} models`:`no doubling: the fit is flat or falling · ${sub.length} of ${P.length} models`;
+  E('hor-live').textContent=f.sl>0?`Doubling time ${f.days.toFixed(1)} days over ${sub.length} models`:`Fit is not rising over ${sub.length} models`;big.dataset.exact=f.days}
+ else{path.style.opacity=0;big.textContent='—';sb.textContent=`pick at least two models on different dates · ${sub.length} of ${P.length} selected`;E('hor-live').textContent='Select at least two models'}
+ $$('#horfig .chip').forEach(ch=>{const r=ch.dataset.r,m=r==='all'?full:r==='old'?(Math.abs(a-x0)<.01&&Math.abs(b-2023)<.01):(Math.abs(a-2023)<.01&&Math.abs(b-x1)<.01);ch.classList.toggle('on',m)})}
+function setR(p,q,animate){a=Math.max(x0,Math.min(p,q));b=Math.min(x1,Math.max(p,q));if(b-a<MIN){b=Math.min(x1,a+MIN);a=b-MIN}full=a<=x0+1e-9&&b>=x1-1e-9;paint()}
+// pointer brush on the plot and the strip
+function drag(hit,mode){hit.addEventListener('pointerdown',e=>{const bb=c.getBoundingClientRect(),k=600/bb.width,vx=ev=>(ev.clientX-bb.left)*k,s0=vx(e),sx=e.clientX;let moved=false,mv=false;
+ const inside=mode==='strip'&&s0>=X(a)&&s0<=X(b)&&!full;const a0=a,b0=b;
+ hit.setPointerCapture(e.pointerId);
+ const mvf=ev=>{if(Math.abs(ev.clientX-sx)>4)moved=true;if(!moved)return;const x=vx(ev);
+  if(inside){const d=iX(x)-iX(s0);let na=a0+d,nb=b0+d;if(na<x0){nb+=x0-na;na=x0}if(nb>x1){na-=nb-x1;nb=x1}a=na;b=nb;full=false;paint()}
+  else{const p=Math.max(L,Math.min(R,s0)),q=Math.max(L,Math.min(R,x));setR(iX(p),iX(q))}};
+ const up=()=>{hit.removeEventListener('pointermove',mvf);hit.removeEventListener('pointerup',up);hit.removeEventListener('pointercancel',up);if(!moved)setR(x0,x1)};
+ hit.addEventListener('pointermove',mvf);hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);e.preventDefault()});}
+drag(E('hor-ov'),'plot');drag(stripHit,'strip');
+// tooltips by nearest point for the pointer
+const ov=E('hor-ov');ov.addEventListener('pointermove',e=>{if(e.buttons)return tip.classList.remove('on');const bb=c.getBoundingClientRect(),k=600/bb.width,px=(e.clientX-bb.left)*k,py=(e.clientY-bb.top)*k;let best=-1,bd=18;P.forEach((p,i)=>{const d=Math.hypot(X(p.x)-px,Y(p.y)-py);if(d<bd){bd=d;best=i}});if(best<0){if(hov>=0)hide(hov)}else if(best!==hov){if(hov>=0)hide(hov);show(best)}});
+ov.addEventListener('pointerleave',()=>{if(hov>=0)hide(hov)});
+// handles: arrow keys
+[[hA,0],[hB,1]].forEach(([h,w])=>{h.addEventListener('keydown',e=>{const st=e.shiftKey?.5:.08;let d=0;if(e.key==='ArrowRight'||e.key==='ArrowUp')d=st;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-st;else if(e.key==='Home'){d=-99}else if(e.key==='End'){d=99}else if(e.key==='Escape'){setR(x0,x1);return}else return;e.preventDefault();
+ if(w===0)setR(Math.min(a+d,b-MIN),b);else setR(a,Math.max(b+d,a+MIN))})});
+[[hA,0],[hB,1]].forEach(([h,w])=>h.addEventListener('pointerdown',e=>{const bb=c.getBoundingClientRect(),k=600/bb.width;h.setPointerCapture(e.pointerId);const mv=ev=>{const v=iX(Math.max(L,Math.min(R,(ev.clientX-bb.left)*k)));w===0?setR(Math.min(v,b-MIN),b):setR(a,Math.max(v,a+MIN))};const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);e.preventDefault();e.stopPropagation()}));
+$$('#horfig .chip').forEach(ch=>ch.onclick=()=>{const r=ch.dataset.r;if(r==='all')setR(x0,x1);else if(r==='old')setR(x0,2023);else setR(2023,x1)});
+paint();
+// entrance: points rise in release order
+if(!RM){pts.forEach(g=>{g.style.opacity=0;g.style.transform='translateY(6px)'});E('hor-fit').style.opacity=0;
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();pts.forEach((g,i)=>{g.style.transition='opacity .4s var(--ease),transform .5s var(--spring)';setTimeout(()=>{g.style.opacity='';g.style.transform=''},60+i*45)});setTimeout(()=>paint(),60+pts.length*45)},{threshold:.4}).observe(c)}
+})();
+})();</script>

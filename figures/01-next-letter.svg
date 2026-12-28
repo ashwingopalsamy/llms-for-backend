@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="Bar chart: after 'To be, or not to b', the model gives 'e' 76.9 percent">
+<title>Bar chart: after 'To be, or not to b', the model gives 'e' 76.9 percent</title>
+<rect width="720" height="330" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="17.0" font-weight="560" fill="#1a1c1e" text-anchor="start" >What a language model returns: odds for the next character</text>
+<text x="24.0" y="56.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#6e7378" text-anchor="start" >go-tiny-gpt (809,856 parameters, trained on Shakespeare) after the prompt below</text>
+<text x="24.0" y="88.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="15.0" font-weight="400" fill="#1a1c1e" text-anchor="start" >To be, or not to b▮</text>
+<line x1="50.0" y1="290.0" x2="692.0" y2="290.0" stroke="#e3e6e9" stroke-width="1.5"/>
+<rect x="60.0" y="120.0" width="62.0" height="170.0" rx="4" fill="#2f6fd6" stroke="none" stroke-width="0" opacity="1"/>
+<text x="91.0" y="112.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="500" fill="#1a1c1e" text-anchor="middle" >76.9%</text>
+<text x="91.0" y="312.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="16.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >e</text>
+<rect x="140.0" y="275.3" width="62.0" height="14.7" rx="4" fill="#a9c4ef" stroke="none" stroke-width="0" opacity="1"/>
+<text x="171.0" y="267.3" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >6.7%</text>
+<text x="171.0" y="312.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="16.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >r</text>
+<rect x="220.0" y="280.4" width="62.0" height="9.6" rx="4" fill="#a9c4ef" stroke="none" stroke-width="0" opacity="1"/>
+<text x="251.0" y="272.4" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >4.3%</text>
+<text x="251.0" y="312.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="16.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >o</text>
+<rect x="300.0" y="281.9" width="62.0" height="8.1" rx="4" fill="#a9c4ef" stroke="none" stroke-width="0" opacity="1"/>
+<text x="331.0" y="273.9" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >3.6%</text>
+<text x="331.0" y="312.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="16.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >l</text>
+<rect x="380.0" y="282.9" width="62.0" height="7.1" rx="4" fill="#a9c4ef" stroke="none" stroke-width="0" opacity="1"/>
+<text x="411.0" y="274.9" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >3.2%</text>
+<text x="411.0" y="312.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="16.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >a</text>
+<rect x="460.0" y="284.6" width="62.0" height="5.4" rx="4" fill="#a9c4ef" stroke="none" stroke-width="0" opacity="1"/>
+<text x="491.0" y="276.6" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >2.5%</text>
+<text x="491.0" y="312.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="16.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >u</text>
+<rect x="540.0" y="284.6" width="62.0" height="5.4" rx="4" fill="#a9c4ef" stroke="none" stroke-width="0" opacity="1"/>
+<text x="571.0" y="276.6" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >2.4%</text>
+<text x="571.0" y="312.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="16.0" font-weight="400" fill="#1a1c1e" text-anchor="middle" >i</text>
+<rect x="620.0" y="288.0" width="62.0" height="2.0" rx="4" fill="#e3e6e9" stroke="none" stroke-width="0" opacity="1"/>
+<text x="651.0" y="280.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.0" font-weight="400" fill="#6e7378" text-anchor="middle" >0.4%</text>
+<text x="651.0" y="312.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.0" font-weight="400" fill="#6e7378" text-anchor="middle" >58 others</text>
+</svg>

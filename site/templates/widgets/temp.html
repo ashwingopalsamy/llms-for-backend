@@ -1,0 +1,39 @@
+<figure class="rv tf" id="tempfig"><div class="tip" id="tip"></div>
+<svg id="c1" class="fig" viewBox="0 0 600 300" role="img" aria-label="Next-character probabilities after To be, or not to b, at the chosen temperature"><text x="24" y="30" font-size="15" font-weight="560" fill="var(--ink)">Temperature reshapes the same 65 scores</text><text x="24" y="50" font-size="12" fill="var(--mut)">After “To be, or not to b” · eight most likely characters · go-tiny-gpt’s real scores</text><line x1="24" y1="256" x2="576" y2="256" stroke="var(--rule)"/><g id="bars"></g><g id="tmp-hist"><text x="412" y="70" font-size="12" fill="var(--mut)">Characters drawn</text></g><text x="412" y="282" font-size="12" fill="var(--mut)">Tick marks the expected count</text></svg>
+<div class="ctl"><span class="lbl">Temperature</span><div class="chips" role="group" aria-label="Temperature presets"><button class="chip" data-t="0.5">0.5</button><button class="chip on" data-t="1">1.0</button><button class="chip" data-t="1.5">1.5</button></div><input id="T" type="range" min="0.2" max="2" step="0.05" value="1" aria-label="Temperature"><output id="Tv">1.00</output><div class="btns"><button class="btn pri" id="tmpS">Sample 20</button><span id="tmpN" class="tmp-n" aria-live="polite"></span></div>
+<div id="tmpOut" class="tmp-out" aria-label="Twenty sampled characters"></div>
+<figcaption>Drag the slider or pick a preset. Low temperature piles probability on <code>e</code>; high temperature spreads it over the rest. “Sample 20” draws 20 characters independently from these exact probabilities, so the pile of draws roughly follows the bars.</figcaption></figure>
+
+<style>.tmp-n{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}.tmp-out{margin:8px var(--gx,24px) 0;min-height:30px;padding:4px 12px;border:1px dashed var(--rule);border-radius:12px;font:400 14px/22px "Geist Mono Variable",ui-monospace,monospace;color:var(--ink);letter-spacing:.12em;opacity:.45;transition:opacity .2s;overflow-wrap:anywhere}.tmp-out.on{opacity:1}.tmp-out:empty::before{content:"20 sampled characters appear here";letter-spacing:0;font-family:inherit;font-size:12px;color:var(--mut)}#tmp-hist rect{transition:width .3s var(--spring)}@media(max-width:600px){.tmp-out{position:sticky;left:0;max-width:calc(100vw - 64px)}.tmp-out,#tempfig .btns,#tempfig figcaption{margin-left:0}}</style>
+<script>(()=>{const D=__DATA(figures/data/logits.json)__,L=D.logits,CH=D.chars;
+(function(){const c1=$('#c1');if(!c1)return;const NS='http://www.w3.org/2000/svg',bars=$('#bars'),tip=$('#tip'),T=$('#T'),Tv=$('#Tv');
+const sm=t=>{const z=L.map(l=>l/t),m=Math.max(...z),e=z.map(v=>Math.exp(v-m)),s=e.reduce((a,b)=>a+b,0);return e.map(v=>v/s)};
+const TOP=sm(1).map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]);
+const nm=c=>c===' '?'space':c==='\n'?'newline':c,gl=c=>c===' '?'␣':c==='\n'?'↵':c;let P=[],hov=-1;
+const bs=TOP.map((ci,i)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','bar');g.setAttribute('tabindex','0');g.setAttribute('role','img');
+ const x=24+i*44;g.innerHTML=`<rect x="${x}" width="32" rx="6" y="256" height="0" fill="${i?'var(--bar)':'var(--sky)'}"/><text class="v" x="${x+16}" y="250" text-anchor="middle" font-size="12" fill="${i?'var(--mut)':'var(--ink)'}" font-weight="${i?400:500}"></text><text x="${x+16}" y="280" text-anchor="middle" font-size="14" fill="var(--ink)">${gl(CH[ci])}</text>`;bars.appendChild(g);
+ const show=()=>{hov=i;c1.classList.add('hov');g.classList.add('h');place()},hide=()=>{hov=-1;c1.classList.remove('hov');g.classList.remove('h');tip.classList.remove('on')};
+ g.addEventListener('pointerenter',show);g.addEventListener('pointerleave',hide);g.addEventListener('focus',show);g.addEventListener('blur',hide);return g});
+function place(){if(hov<0)return;const g=bs[hov],r=g.querySelector('rect').getBoundingClientRect(),f=$('#tempfig').getBoundingClientRect();
+ tip.textContent=`“${nm(CH[TOP[hov]])}”  ${(P[hov]*100).toFixed(1)}%`;tip.style.left=(r.left-f.left+r.width/2)+'px';tip.style.top=(r.top-f.top-36)+'px';tip.classList.add('on')}
+const NS2=NS,H=$('#tmp-hist'),BTN=$('#tmpS'),OUT=$('#tmpOut'),N=20,hr=[];let timer=0;
+for(let i=0;i<=TOP.length;i++){const y=82+i*19,g=document.createElementNS(NS2,'g');
+ g.innerHTML=`<text x="412" y="${y+10}" font-size="${i<TOP.length?14:12}" fill="${i<TOP.length?'var(--ink)':'var(--mut)'}">${i<TOP.length?gl(CH[TOP[i]]):'other'}</text><rect x="448" y="${y}" width="0" height="12" rx="5" fill="var(--sky)"/><line x1="448" x2="448" y1="${y-2}" y2="${y+14}" stroke="var(--mut)" stroke-width="1.5" stroke-linecap="round"/><text x="570" y="${y+10}" font-size="12" fill="var(--ink)" style="font-variant-numeric:tabular-nums"></text>`;H.appendChild(g);hr.push(g)}
+function histPaint(cnt,exp){hr.forEach((g,i)=>{const w=cnt[i]*5,r=g.querySelector('rect'),t=g.querySelector('text:last-child'),l=g.querySelector('line');
+ r.setAttribute('width',w);t.setAttribute('x',570);t.setAttribute('text-anchor','end');t.textContent=cnt[i]?cnt[i]:'';const ex=448+exp[i]*N*5;l.setAttribute('x1',ex);l.setAttribute('x2',ex);l.style.opacity=exp?1:0})}
+function expect(p){const e=TOP.map(i=>p[i]);e.push(1-e.reduce((a,b)=>a+b,0));return e}
+function resetSamples(){clearInterval(timer);OUT.textContent='';OUT.classList.remove('on');histPaint(hr.map(()=>0),expect(sm(+T.value)));$('#tmpN').textContent=''}
+function sample(){clearInterval(timer);const t=+T.value,p=sm(t),ds=[];for(let k=0;k<N;k++){let r=Math.random(),j=0;for(;j<p.length-1&&r>=p[j];j++)r-=p[j];ds.push(j)}
+ const cnt=hr.map(()=>0);let k=0;OUT.classList.add('on');OUT.textContent='';
+ const step=()=>{const j=ds[k],ti=TOP.indexOf(j);cnt[ti<0?TOP.length:ti]++;OUT.textContent+=gl(CH[j]);k++;histPaint(cnt,expect(p));$('#tmpN').textContent=k+' of '+N;if(k>=N)clearInterval(timer)};
+ if(RM){while(k<N)step()}else timer=setInterval(step,75)}
+BTN.onclick=sample;
+function draw(t,grow){resetSamples();const p=sm(t);P=TOP.map(i=>p[i]);bs.forEach((g,i)=>{const h=Math.max(1.5,P[i]*190),r=g.querySelector('rect'),v=g.querySelector('text.v');
+ r.setAttribute('y',256-h);r.setAttribute('height',h);v.setAttribute('y',249-h);v.textContent=(P[i]*100).toFixed(1)+'%';g.setAttribute('aria-label',`${nm(CH[TOP[i]])}: ${(P[i]*100).toFixed(1)} percent`)});
+ Tv.textContent=(+t).toFixed(2);T.style.setProperty('--p',((t-.2)/1.8*100)+'%');$$('.chip').forEach(c=>c.classList.toggle('on',Math.abs(+c.dataset.t-t)<.001));place()}
+draw(1);bs.forEach(g=>{const r=g.querySelector('rect');r.style.transition='none';r.setAttribute('y',256);r.setAttribute('height',0);g.querySelector('text.v').style.opacity=0});
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();bs.forEach((g,i)=>setTimeout(()=>{const r=g.querySelector('rect');r.style.transition='';const v=g.querySelector('text.v');v.style.opacity='';draw(+T.value)},120+i*55))},{threshold:.5}).observe(c1);
+T.addEventListener('input',()=>draw(+T.value));
+$$('.chip').forEach(c=>c.onclick=()=>{T.value=c.dataset.t;draw(+c.dataset.t)});
+})();
+})();</script>

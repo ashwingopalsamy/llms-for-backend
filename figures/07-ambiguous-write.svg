@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="Sequence diagram where the ledger commits but the response is lost and the runtime sees a timeout">
+<title>Sequence diagram where the ledger commits but the response is lost and the runtime sees a timeout</title>
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="17.7" font-weight="560" fill="#1a1c1e" text-anchor="start" >The dangerous outcome: the write committed, the answer was lost</text>
+<text x="24.0" y="56.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.6" font-weight="400" fill="#6e7378" text-anchor="start" >Same shape as an ISO 8583 authorization with no response: the sender cannot tell what happened.</text>
+<rect x="50.0" y="76.0" width="140.0" height="34.0" rx="6" fill="#f1f3f5" stroke="none" stroke-width="0" opacity="1"/>
+<text x="120.0" y="98.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.6" font-weight="500" fill="#1a1c1e" text-anchor="middle" >Agent runtime</text>
+<line x1="120.0" y1="110.0" x2="120.0" y2="350.0" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="310.0" y="76.0" width="140.0" height="34.0" rx="6" fill="#f1f3f5" stroke="none" stroke-width="0" opacity="1"/>
+<text x="380.0" y="98.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.6" font-weight="500" fill="#1a1c1e" text-anchor="middle" >Network</text>
+<line x1="380.0" y1="110.0" x2="380.0" y2="350.0" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="570.0" y="76.0" width="140.0" height="34.0" rx="6" fill="#f1f3f5" stroke="none" stroke-width="0" opacity="1"/>
+<text x="640.0" y="98.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.6" font-weight="500" fill="#1a1c1e" text-anchor="middle" >Ledger</text>
+<line x1="640.0" y1="110.0" x2="640.0" y2="350.0" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="3 4"/>
+<line x1="120.0" y1="140.0" x2="630.0" y2="140.0" stroke="#1a1c1e" stroke-width="1.5"/>
+<path d="M636.0 140.0 L627.9 143.9 L627.9 136.1 Z" fill="#1a1c1e"/>
+<text x="378.0" y="132.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="12.5" font-weight="400" fill="#1a1c1e" text-anchor="middle" >apply_payment(entry, INV-104, 1250.00 EUR)</text>
+<rect x="600.0" y="160.0" width="80.0" height="40.0" rx="6" fill="#dcf1e6" stroke="#2f9e6a" stroke-width="1.5" opacity="1"/>
+<text x="640.0" y="185.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#1a1c1e" text-anchor="middle" >COMMIT</text>
+<line x1="636.0" y1="225.0" x2="406.0" y2="225.0" stroke="#1a1c1e" stroke-width="1.5"/>
+<path d="M400.0 225.0 L408.1 221.1 L408.1 228.9 Z" fill="#1a1c1e"/>
+<text x="518.0" y="217.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="12.5" font-weight="400" fill="#1a1c1e" text-anchor="middle" >200 applied</text>
+<line x1="372.0" y1="217.0" x2="388.0" y2="233.0" stroke="#c98a1b" stroke-width="1.5"/>
+<line x1="388.0" y1="217.0" x2="372.0" y2="233.0" stroke="#c98a1b" stroke-width="1.5"/>
+<line x1="380.0" y1="262.0" x2="130.0" y2="262.0" stroke="#c98a1b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M124.0 262.0 L132.1 258.1 L132.1 265.9 Z" fill="#c98a1b"/>
+<text x="252.0" y="254.0" font-family="'Geist Mono', ui-monospace, Menlo, monospace" font-size="12.5" font-weight="400" fill="#c98a1b" text-anchor="middle" >UPSTREAM_TIMEOUT</text>
+<text x="140.0" y="300.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.6" font-weight="400" fill="#1a1c1e" text-anchor="start" >retry?  →  second entry</text>
+<text x="140.0" y="324.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.6" font-weight="400" fill="#1a1c1e" text-anchor="start" >give up?  →  report a failure</text>
+<text x="140.0" y="348.0" font-family="Geist, 'Geist Variable', ui-sans-serif, system-ui, sans-serif" font-size="13.6" font-weight="400" fill="#1a1c1e" text-anchor="start" >that is not true</text>
+</svg>
