@@ -42,3 +42,7 @@ cd code && go run ./cmd/probe -base http://localhost:11434/v1 -model qwen2.5:7b 
 The summary on stderr is the result post 3 says is missing: how often a model calls a payment tool again after an ambiguous error, and whether it reuses its idempotency key.
 
 Layout: `posts/` the posts, `code/` the Go packages and the Rust crate, `figures/` the figure generator, its input data and the output, `site/` the reading-page builder (light and dark themes, an accent that follows the local time of day, interactive figures for temperature and backpropagation), `SOURCES.md` every outside source with what it's cited for.
+
+## Licence
+
+Code: MIT (`LICENSE`). The posts and figures are not covered by it. The Geist fonts in `site/assets` are under the SIL Open Font License, and `figures/data/metr_th11.csv` is data published by METR.
